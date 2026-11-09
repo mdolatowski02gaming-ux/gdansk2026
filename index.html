@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1627">
+<title>Gdańsk w jeden dzień</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --bg:#0f1216;
+  --panel:#161b22;
+  --panel2:#1c232c;
+  --ink:#e6edf3;
+  --dim:#93a1ae;
+  --rule:#242c36;
+  --tile:#5aa9e6;
+  --rojo:#e3695a;
+  --sage:#79c99a;
+  --ochre:#dfae55;
+  --violet:#a48ee0;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+/* clip, a nie hidden: nie tworzy kontenera przewijania, więc przyklejony pasek dni dalej działa */
+html,body{max-width:100%;overflow-x:clip}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.5;
+  font-variant-numeric:tabular-nums;
+  padding-bottom:80px;
+}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+a{color:var(--tile)}
+button{font-family:inherit;color:inherit}
+
+/* header */
+header{padding:22px 0 14px;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--tile);margin:0 0 8px}
+h1{font-size:clamp(22px,5.5vw,34px);line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}
+.facts{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13.5px;color:var(--dim)}
+.facts b{color:var(--ink);font-weight:600}
+
+/* emergency */
+details.sos{margin:12px 0 0;border:1px solid var(--rojo);border-radius:10px;background:rgba(227,105,90,.07)}
+details.sos>summary{cursor:pointer;padding:10px 12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--rojo);list-style:none}
+details.sos>summary::-webkit-details-marker{display:none}
+details.sos>summary::after{content:" +";float:right}
+details.sos[open]>summary::after{content:" -"}
+.sosbody{padding:0 12px 12px;font-size:14px}
+.sosbody div{margin:6px 0}
+.sosbody .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:block}
+
+/* map */
+.mapblock{margin:16px 0 4px}
+#map,#schematic{height:300px;border:1px solid var(--rule);border-radius:12px;background:var(--panel);overflow:hidden}
+#schematic{display:none;position:relative;touch-action:none}
+#schematic canvas{width:100%;height:100%;display:block;cursor:grab}
+#schematic canvas:active{cursor:grabbing}
+.zoomui{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.zoomui button{width:34px;height:34px;border-radius:9px;border:1px solid var(--rule);background:rgba(22,27,34,.92);color:var(--ink);font-size:17px;line-height:1;cursor:pointer}
+.zoomui button:hover{border-color:var(--tile)}
+.zoomui button.sm{font-size:11px;font-family:var(--mono)}
+.schemtip{position:absolute;left:8px;top:8px;right:56px;z-index:5;font-family:var(--mono);font-size:10.5px;color:var(--dim);background:rgba(22,27,34,.86);border:1px solid var(--rule);border-radius:8px;padding:5px 8px;pointer-events:none}
+@media(min-width:760px){#map,#schematic{height:420px}}
+.leaflet-container{background:#0b0e12}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel2);color:var(--ink);border-radius:8px}
+.leaflet-popup-content{margin:10px 12px;font-size:13.5px;line-height:1.45}
+.leaflet-popup-content b{display:block;font-size:14px;margin-bottom:2px}
+.leaflet-popup-content .pt{font-family:var(--mono);font-size:11px;color:var(--tile);letter-spacing:.06em}
+.leaflet-popup-content a{display:inline-block;margin-top:6px;font-size:12px}
+.leaflet-bar a{background:var(--panel2);color:var(--ink);border-color:var(--rule)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chip{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  padding:7px 10px;border:1px solid var(--rule);background:var(--panel);color:var(--dim);
+  cursor:pointer;border-radius:999px;line-height:1
+}
+.chip[aria-pressed="true"]{background:var(--tile);border-color:var(--tile);color:#06131d;font-weight:600}
+.maphint{font-family:var(--mono);font-size:11px;color:var(--dim);margin:8px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* legenda */
+details.legend{margin:10px 0 0;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+details.legend>summary{cursor:pointer;padding:9px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);list-style:none}
+details.legend>summary::-webkit-details-marker{display:none}
+details.legend>summary::after{content:"+";float:right}
+details.legend[open]>summary::after{content:"-"}
+.legbody{padding:2px 12px 12px}
+.legrow{display:flex;align-items:flex-start;gap:9px;padding:5px 0;font-size:13.5px;color:#c6d2dd}
+.legrow .sw{width:11px;height:11px;border-radius:50%;margin-top:5px;flex:0 0 auto}
+.legrow b{font-weight:600;color:var(--ink)}
+.legh{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tile);margin:12px 0 2px}
+.legh:first-child{margin-top:4px}
+.legchip{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;border:1px solid var(--rule);border-radius:999px;padding:2px 7px;color:var(--dim);margin-right:6px}
+.minibtn{font-family:var(--mono);font-size:11px;padding:5px 9px;border:1px solid var(--rule);background:var(--panel);color:var(--dim);border-radius:999px;cursor:pointer}
+.minibtn:hover{border-color:var(--tile);color:var(--ink)}
+
+/* sticky nav */
+.daynav{position:sticky;top:0;z-index:700;background:rgba(15,18,22,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin-top:14px}
+.daynav ol{display:flex;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+.daynav ol::-webkit-scrollbar{display:none}
+.daynav a{display:block;padding:11px 12px;text-decoration:none;color:var(--dim);font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid transparent}
+.daynav a.on{color:var(--ink);border-bottom-color:var(--tile)}
+.daynav a .d{color:var(--tile)}
+
+/* day */
+.day{border-bottom:1px solid var(--rule);scroll-margin-top:52px}
+.dayhead{display:flex;align-items:flex-start;gap:10px;width:100%;background:none;border:0;padding:18px 0 14px;cursor:pointer;text-align:left}
+.dayhead .num{font-family:var(--mono);font-size:11px;color:var(--tile);letter-spacing:.1em;padding-top:5px;min-width:34px}
+.dayhead .tt{flex:1}
+.dayhead h2{margin:0;font-size:19px;line-height:1.25}
+.dayhead .sub{font-size:13px;color:var(--dim);margin-top:3px}
+.dayhead .caret{color:var(--dim);font-family:var(--mono);font-size:13px;padding-top:4px}
+/* dzień, który już minął */
+.day.past .dayhead{opacity:.42}
+.day.past .dayhead:hover,.day.past:not(.closed) .dayhead{opacity:.75}
+.day.past .daybody{opacity:.72}
+.daynav a.past{opacity:.4}
+.lab.pastlab{display:none;color:var(--dim)}
+.day.past .lab.pastlab{display:inline-block;margin-left:6px}
+.day.closed .daybody{display:none}
+.day.closed .dayhead .caret::after{content:"+"}
+.day:not(.closed) .dayhead .caret::after{content:"-"}
+.daymeta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:4px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--dim)}
+.tag.b{color:var(--ochre);border-color:rgba(223,174,85,.35)}
+.progress{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+
+/* items */
+.tl{list-style:none;margin:0;padding:0 0 22px}
+.it{position:relative;padding:0 0 0 16px;margin:0 0 2px;border-left:2px solid var(--rule)}
+.it:last-child{border-left-color:transparent}
+.it .dot{position:absolute;left:-6px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--rule);border:2px solid var(--bg)}
+.it.see .dot{background:var(--tile)} .it.food .dot{background:var(--ochre)}
+.it.walk .dot{background:var(--sage)} .it.metro .dot{background:var(--violet)}
+.it.info .dot{background:var(--dim)}
+.ithead{display:flex;gap:9px;align-items:flex-start;padding:9px 0}
+.ck{appearance:none;-webkit-appearance:none;width:19px;height:19px;min-width:19px;margin:3px 0 0;border:1.5px solid var(--rule);border-radius:5px;background:var(--panel);cursor:pointer;position:relative}
+.ck:checked{background:var(--sage);border-color:var(--sage)}
+.ck:checked::after{content:"";position:absolute;left:5.5px;top:1.5px;width:5px;height:10px;border:solid #06131d;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ittext{flex:1;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.ittime{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--ink);display:inline-block;margin-right:7px}
+/* labelki */
+.lab{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;
+  padding:2px 6px;border-radius:999px;border:1px solid currentColor;line-height:1.3;vertical-align:middle;margin-right:5px;white-space:nowrap}
+.lab.see{color:var(--tile)} .lab.food{color:var(--ochre)} .lab.walk{color:var(--sage)}
+.lab.metro{color:var(--violet)} .lab.info{color:var(--dim)}
+.lab.must{color:var(--rojo)} .lab.rec{color:var(--ochre)} .lab.opt{color:var(--sage)}
+.lab.warn{color:var(--rojo)} .lab.ok{color:var(--sage)} .lab.note{color:var(--ochre)}
+/* status biletu: wypełnione, żeby odróżnić pieniądze od reszty */
+.lab.free{background:var(--sage);color:#06131d;border-color:var(--sage);font-weight:600}
+.lab.paid{background:var(--tile);color:#06131d;border-color:var(--tile);font-weight:600}
+.lab.due{background:var(--rojo);color:#0f1216;border-color:var(--rojo);font-weight:600}
+.labline{display:block;margin-top:3px}
+.ittitle{font-size:15.5px;line-height:1.35;display:block;margin-top:1px}
+.it.done .ittitle{color:var(--dim);text-decoration:line-through;text-decoration-color:var(--rule)}
+.it.now{background:rgba(90,169,230,.08);border-radius:0 10px 10px 0}
+.it.now .ittitle::after{content:" teraz";font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--tile);vertical-align:middle;margin-left:6px;border:1px solid var(--tile);border-radius:999px;padding:1px 5px}
+.itmore{color:var(--dim);font-family:var(--mono);font-size:14px;background:none;border:0;cursor:pointer;padding:4px 6px}
+.itbody{display:none;padding:0 0 12px 28px;font-size:14px;color:#c6d2dd}
+.it.open .itbody{display:block}
+.itbody p{margin:0 0 8px}
+/* miejsca do odwiedzenia: zawsze widoczne, własna oś czasu, osobno zwijane */
+.subwrap{margin:0 0 8px 28px}
+.subtoggle{background:none;border:0;padding:3px 0 4px;cursor:pointer;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.subtoggle:hover{color:var(--ink)}
+.subtoggle .c{display:inline-block;width:12px}
+.subtoggle .c::after{content:"−"}
+.subwrap.closed .subtoggle .c::after{content:"+"}
+.subwrap.closed .subs{display:none}
+.subs{list-style:none;margin:2px 0 4px;padding:0 0 0 16px;border-left:2px dotted var(--rule)}
+.subs li{position:relative;padding:7px 0}
+.subs li+li{border-top:1px solid rgba(36,44,54,.7)}
+.sdot{position:absolute;left:-20px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--rule);border:2px solid var(--bg)}
+.it.see .sdot{background:var(--tile)} .it.food .sdot{background:var(--ochre)}
+.it.walk .sdot{background:var(--sage)} .it.metro .sdot{background:var(--violet)}
+.it.info .sdot{background:var(--dim)}
+.subs .plink{display:block;font-size:14.5px;text-decoration:none;color:var(--tile);text-align:left}
+.subs .plink::after{content:" ›";color:var(--dim)}
+.subd{display:block;font-size:12.8px;color:var(--dim);line-height:1.45;margin-top:2px}
+.subnav{font-family:var(--mono);font-size:10.5px;text-decoration:none;border:1px solid var(--rule);
+  border-radius:999px;padding:3px 8px;color:var(--dim);display:inline-block;margin-top:6px}
+.subnav:hover{border-color:var(--tile);color:var(--ink)}
+.plink{color:var(--tile);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer;background:none;border:0;padding:0;font:inherit}
+
+/* sections */
+.sec{border-bottom:1px solid var(--rule)}
+.sec>summary{cursor:pointer;padding:16px 0;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary::after{content:"+";color:var(--dim);font-family:var(--mono)}
+.sec[open]>summary::after{content:"-"}
+.secbody{padding:0 0 18px;font-size:14.5px;color:#c6d2dd}
+.secbody h3{font-size:13px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tile);margin:14px 0 6px}
+.secbody p{margin:0 0 8px}
+.secbody ul{margin:0 0 10px;padding-left:18px}
+.secbody li{margin:0 0 5px}
+/* szerokie tabele przewijamy w poziomie wewnątrz sekcji, żeby nie rozpychały strony */
+.secbody table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:normal;max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 12px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top;min-width:74px}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:500}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .18s;z-index:900}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;left:0;right:0;bottom:0;z-index:950;max-height:86vh;overflow-y:auto;
+  background:var(--panel);border-top:1px solid var(--rule);border-radius:16px 16px 0 0;
+  padding:0 16px calc(24px + env(safe-area-inset-bottom));
+  /* schowany: przesunięty w dół ORAZ niewidoczny - sam transform nie wystarcza,
+     bo pusty panel jest niski i 102% jego wysokości to tylko kilkadziesiąt pikseli */
+  transform:translateY(102%);opacity:0;visibility:hidden;
+  transition:transform .22s ease,opacity .18s ease,visibility 0s linear .22s;
+}
+.drawer.on{transform:translateY(0);opacity:1;visibility:visible;
+  transition:transform .22s ease,opacity .18s ease,visibility 0s}
+@media(min-width:760px){.drawer{left:auto;right:24px;bottom:24px;width:420px;max-height:78vh;border-radius:16px;border:1px solid var(--rule)}}
+.dhead{position:sticky;top:0;background:var(--panel);padding:14px 0 10px;border-bottom:1px solid var(--rule);display:flex;gap:10px;align-items:flex-start}
+.dhead h3{margin:0;font-size:18px;flex:1;line-height:1.25}
+.dhead .x{background:none;border:0;color:var(--dim);font-size:22px;line-height:1;cursor:pointer;padding:0 2px}
+.dwhen{font-family:var(--mono);font-size:11px;color:var(--tile);letter-spacing:.06em;display:block;margin-bottom:3px}
+.dbody{padding:12px 0 0;font-size:14.5px;color:#c6d2dd}
+.dbody p{margin:0 0 10px}
+.dbody p.warn,.dbody p.ok,.dbody p.note{color:#c6d2dd}
+.dacts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.dacts a,.dacts button{font-family:var(--mono);font-size:11.5px;text-decoration:none;border:1px solid var(--rule);background:var(--panel2);color:var(--ink);border-radius:999px;padding:8px 12px;cursor:pointer}
+.dacts a:hover,.dacts button:hover{border-color:var(--tile)}
+
+/* back fab */
+.backfab{
+  position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:800;
+  font-family:var(--mono);font-size:12px;padding:10px 14px;border-radius:999px;
+  background:var(--panel2);border:1px solid var(--tile);color:var(--ink);cursor:pointer;
+  display:none;box-shadow:0 6px 20px rgba(0,0,0,.4)
+}
+.backfab.on{display:block}
+.nowfab{
+  position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:800;
+  font-family:var(--mono);font-size:12px;padding:10px 14px;border-radius:999px;
+  background:var(--tile);border:0;color:#06131d;font-weight:600;cursor:pointer;
+  box-shadow:0 6px 20px rgba(0,0,0,.4)
+}
+footer{padding:22px 0 10px;font-size:12.5px;color:var(--dim);font-family:var(--mono);line-height:1.6}
+footer .ver{margin-top:8px;padding-top:8px;border-top:1px solid var(--rule);font-size:11.5px;letter-spacing:.06em}
+footer .ver b{color:var(--tile);font-weight:600}
+
+/* ===== Motyw: Gdańsk zimową nocą =====
+   Koncepcja: granat nocy nad Motławą, bursztyn latarni i jarmarku, cegła gotyku, szron.
+   Tło: płatki śniegu i iskry bursztynu na granacie, nad nagłówkiem sylwetka szczytów kamienic i Żurawia. */
+:root{
+  color-scheme:dark;
+  --bg:#0c1627;
+  --panel:#122039;
+  --panel2:#192c4b;
+  --ink:#f3eee4;
+  --dim:#a9b4c8;
+  --rule:#273b5e;
+  --tile:#79b8ec;
+  --rojo:#e2705f;
+  --ochre:#eab54e;
+  --amber:#eab54e;
+  --brick:#b5503f;
+  --frost:#dfe8f5;
+  --display:"Young Serif",Georgia,"Times New Roman",serif;
+  --sans:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(1200px 520px at 85% -120px, rgba(234,181,78,.20), transparent 62%),
+    radial-gradient(900px 600px at -10% 30%, rgba(121,184,236,.10), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg stroke='%23dfe8f5' stroke-opacity='.10' stroke-width='1.3' stroke-linecap='round' fill='none'%3E%3Cpath d='M34 18v20M24 28h20M27 21l14 14M41 21L27 35'/%3E%3Cpath d='M118 104v14M111 111h14M113 106l10 10M123 106l-10 10'/%3E%3Cpath d='M70 132v8M66 136h8'/%3E%3C/g%3E%3Cg fill='%23eab54e' fill-opacity='.16'%3E%3Ccircle cx='128' cy='34' r='2.2'/%3E%3Ccircle cx='52' cy='92' r='1.6'/%3E%3Ccircle cx='94' cy='62' r='1.2'/%3E%3Ccircle cx='18' cy='142' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment:fixed,fixed,scroll;
+  background-size:auto,auto,160px 160px;
+}
+
+/* nagłówek z sylwetką Głównego Miasta */
+header{position:relative;padding:30px 0 96px;border-bottom:0}
+header::after{
+  content:"";position:absolute;left:-14px;right:-14px;bottom:0;height:78px;pointer-events:none;
+  background:
+    linear-gradient(to top, var(--bg) 0, rgba(12,22,39,0) 22px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='78' viewBox='0 0 420 78'%3E%3Cpath fill='%23b5503f' fill-opacity='.55' d='M0 78V46l9-9 9 9V30l9-10 9 10v16h7V24l9-12 9 12v22h6V34l10-12 10 12v12h6V22h6v-6l8-7 8 7v6h6v24h8V36l8-7 8 7v10h6V20l10-10 10 10v26h8V38l12-9 12 9v8h8V20h8v-7h4v7h20v-7h4v7h8v26h6V30l9-11 9 11v16h7V26l10-13 10 13v20h8V36l8-8 8 8v10h6V22l8-9 8 9v24h7V40l9-8 9 8v6h6V28l9-10 9 10v50z'/%3E%3Cg fill='%23eab54e' fill-opacity='.85'%3E%3Crect x='30' y='38' width='3' height='4'/%3E%3Crect x='56' y='30' width='3' height='4'/%3E%3Crect x='112' y='26' width='3' height='4'/%3E%3Crect x='163' y='30' width='3' height='4'/%3E%3Crect x='214' y='36' width='4' height='4'/%3E%3Crect x='244' y='36' width='4' height='4'/%3E%3Crect x='300' y='32' width='3' height='4'/%3E%3Crect x='352' y='34' width='3' height='4'/%3E%3Crect x='396' y='36' width='3' height='4'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom/420px 78px;
+}
+.eyebrow{color:var(--amber);letter-spacing:.2em}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,8vw,48px);letter-spacing:0;text-wrap:balance;color:var(--frost);text-shadow:0 2px 24px rgba(234,181,78,.18)}
+.facts{gap:8px 10px;margin-top:6px}
+.facts span{background:rgba(18,32,57,.72);border:1px solid var(--rule);border-radius:999px;padding:4px 11px;font-size:13px}
+.facts b{color:var(--amber)}
+
+/* panele na wzorzystym tle */
+details.sos{background:rgba(226,112,95,.10);backdrop-filter:blur(3px)}
+#map,#schematic{border-color:#2f4670;box-shadow:0 10px 30px rgba(3,8,18,.45)}
+.daynav{background:rgba(12,22,39,.92)}
+.daynav a.on{border-bottom-color:var(--amber)}
+.dayhead h2{font-family:var(--display);font-weight:400;font-size:24px;color:var(--frost)}
+.dayhead .num{color:var(--amber)}
+main#days{background:rgba(12,22,39,.55);border:1px solid rgba(39,59,94,.7);border-radius:16px;padding:4px 14px 10px;margin-top:14px;backdrop-filter:blur(2px)}
+#sections{margin-top:14px}
+.sec{background:rgba(18,32,57,.62);border:1px solid var(--rule);border-radius:12px;padding:0 14px;margin:10px 0}
+.sec>summary{font-family:var(--display);font-weight:400}
+footer{color:var(--dim)}
+@media (prefers-reduced-motion: no-preference){
+  h1{animation:rise .7s ease-out both}
+  @keyframes rise{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Plan wyjazdu &middot; 19 grudnia 2026</p>
+    <h1>Gdańsk w jeden dzień</h1>
+    <div class="facts">
+            <span><b>Sobota 19 grudnia 2026</b></span>
+      <span>Dwie osoby i Hiro</span>
+      <span>Zachód słońca 15:22</span>
+      <span>Powrót do Poznania przed 23:00</span>
+    </div>
+    <p id="storewarn" style="display:none;margin:10px 0 0;padding:9px 11px;border:1px solid var(--ochre);border-radius:9px;font-size:13px;color:var(--ochre)">
+      Ta przeglądarka nie zapisuje odhaczeń (plik otwarty lokalnie albo tryb prywatny). Plan działa normalnie, ale zaznaczenia znikną po zamknięciu karty.
+    </p>
+    <details class="sos">
+      <summary>Awaryjne</summary>
+      <div class="sosbody">
+                <div><span class="k">Powrót</span> IC z Gdańska Głównego ok. 20:00, godzina do potwierdzenia w nowym rozkładzie. <a href="https://www.google.com/maps/dir/?api=1&destination=54.3557,18.6440" target="_blank" rel="noopener">Nawiguj na dworzec</a></div>
+        <div><span class="k">Infolinia PKP Intercity</span> 703 200 200</div>
+        <div><span class="k">ECS, recepcja</span> 58 772 40 00</div>
+        <div><span class="k">Numer alarmowy</span> 112</div>
+      </div>
+    </details>
+  </header>
+
+  <div class="mapblock">
+    <div id="map"></div>
+    <div id="schematic">
+      <canvas id="scanvas"></canvas>
+      <div class="schemtip" id="schemtip">Schemat offline &middot; przeciągnij, uszczypnij lub użyj +/- &middot; dotknij punktu po opis</div>
+      <div class="zoomui">
+        <button id="zin" aria-label="Przybliż">+</button>
+        <button id="zout" aria-label="Oddal">&minus;</button>
+        <button id="zfit" class="sm" aria-label="Dopasuj">fit</button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="maphint">
+      <span id="maphint">Punkty w kolejności zwiedzania. Kliknij pinezkę po szczegóły.</span>
+      <button class="minibtn" id="toggleMap">Schemat offline</button>
+    </p>
+
+    <details class="legend">
+      <summary>Legenda</summary>
+      <div class="legbody">
+        <p class="legh">Rodzaj punktu (labelka przy godzinie, kolor kropki i pinezki)</p>
+        <div class="legrow"><span class="sw" style="background:#5aa9e6"></span><span><span class="lab see">Zwiedzanie</span> muzea, zabytki, punkty widokowe, jarmark.</span></div>
+        <div class="legrow"><span class="sw" style="background:#dfae55"></span><span><span class="lab food">Jedzenie</span> śniadania, obiady, kolacje i drinki.</span></div>
+        <div class="legrow"><span class="sw" style="background:#79c99a"></span><span><span class="lab walk">Spacer</span> przejścia pieszo i spacery po dzielnicach.</span></div>
+        <div class="legrow"><span class="sw" style="background:#a48ee0"></span><span><span class="lab metro">Transport</span> pociąg, SKM, tramwaj.</span></div>
+        <div class="legrow"><span class="sw" style="background:#93a1ae"></span><span><span class="lab info">Logistyka</span> zbiórka, zachód słońca, przyjazd.</span></div>
+
+        <p class="legh">Etykieta przy przejeździe</p>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab must">Obowiązkowy</span> bez tego przejazdu dzień się sypie.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab rec">Zalecany</span> da się pieszo, ale kosztem sił przed wieczorem.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab opt">Do zastąpienia spacerem</span> spokojnie pieszo, transport tylko przy zmęczeniu.</span></div>
+
+        <p class="legh">Bilety do atrakcji (labelki wypełnione)</p>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab free">Bezpłatne</span> wchodzimy z ulicy albo w darmowym oknie. Nic nie płacimy.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab paid">Opłacone</span> bilet już kupiony i zarezerwowany, kwota podana dla porządku.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab due">Do zapłaty</span> kupujemy na miejscu albo online, kwota przy labelce. Suma dnia jest w nagłówku dnia.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span>Labelki dotyczą tylko atrakcji. Pociągi, SKM i jedzenie są w sekcji Transport i budżet.</span></div>
+
+        <p class="legh">Labelki w rozwinięciach i opisach miejsc</p>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab note">Wentyl</span><span class="lab note">Adnotacja</span> co odpuścić, gdy brakuje sił lub czasu.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab warn">Uwaga</span> godziny zamknięcia, msze, kieszonkowcy, ryzyko nietrafienia.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab ok">Zweryfikowane</span> fakt sprawdzony w oficjalnym źródle w listopadzie 2026.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab note">Wskazówka</span> praktyczna rada: co zamówić, którędy wejść, kiedy przyjść.</span></div>
+
+        <p class="legh">Mapa i schemat</p>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span>Pinezki mają kolor rodzaju punktu, a numer w środku to kolejność w danym dniu. Przerywana linia łączy je po kolei. Dotknięcie punktu otwiera opis miejsca.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span>W widoku „Wszystko" numery znikają, bo punkty pochodzą z różnych dni.</span></div>
+
+        <p class="legh">Miejsca w ramach spaceru lub zwiedzania</p>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span>Miejsca wiszą na własnej, kropkowanej osi wciętej głębiej niż oś dnia i są widoczne od razu, bez rozwijania punktu. Każde ma jednozdaniowy opis i przycisk Nawiguj.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span>Nagłówek „Miejsca po drodze (5)" zwija samą listę, niezależnie od strzałki przy punkcie, która rozwija szczegóły i uwagi. Stan zwinięcia zapamiętuje się w telefonie.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span>Kliknięcie nazwy miejsca otwiera pełny opis, a przycisk „Wróć" wraca dokładnie do tego punktu w planie.</span></div>
+
+        <p class="legh">Reszta interfejsu</p>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span>Kwadrat po lewej odhacza punkt (zapisuje się w telefonie), a odhaczone tytuły są przekreślone. Licznik przy dniu pokazuje postęp.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span>Odhaczenie punktu nie zwija go, więc opisy zostają pod ręką przez cały dzień.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span>Podświetlony punkt z plakietką „teraz" to bieżąca godzina. Przycisk „Teraz" w prawym dolnym rogu skacze do niego.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span>Dni, które już minęły, mają wyszarzony nagłówek i plakietkę <span class="lab" style="color:var(--dim);display:inline-block">minęło</span> - po otwarciu wracają do pełnej czytelności.</span></div>
+      </div>
+    </details>
+  </div>
+</div>
+
+<nav class="daynav"><div class="wrap"><ol id="daynav"></ol></div></nav>
+
+<main class="wrap" id="days"></main>
+
+<div class="wrap" id="sections"></div>
+
+<div class="wrap"><footer>
+  <div>Lista punktów do wyboru na miejscu. Stałe są tylko pociągi i zachód słońca.</div>
+  <div class="ver">wersja <b id="ver">1.4</b> &middot; 9 listopada 2026</div>
+</footer></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true">
+  <div class="dhead">
+    <div style="flex:1">
+      <span class="dwhen" id="dwhen"></span>
+      <h3 id="dtitle"></h3>
+    </div>
+    <button class="x" id="dclose" aria-label="Zamknij">&times;</button>
+  </div>
+  <div class="dbody" id="dbody"></div>
+  <div class="dacts" id="dacts"></div>
+</aside>
+
+<button class="backfab" id="backfab">&larr; Wróć</button>
+<button class="nowfab" id="nowfab">Teraz</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* ============ DANE ============ */
+/* Wypełnia je model przy generowaniu. Struktura jest celowo płaska, żeby dało się ją czytać i poprawiać ręcznie.
+
+   P  - słownik miejsc: klucz -> {n: nazwa, c: [lat, lon], d: opis HTML}
+        W opisie wolno używać <p>, <b> oraz <p class="warn|ok|note">, które zamieniają się w labelki
+        Uwaga / Zweryfikowane / Wskazówka.
+   DAYS - dni w kolejności. Pola dnia:
+        id      - unikalny, np. "d1"
+        date    - "RRRR-MM-DD", steruje wyszarzaniem minionych dni i podświetleniem "teraz"
+        n       - krótka etykieta do paska nawigacji, np. "Nd 9"
+        t       - tytuł dnia, sub - jedno zdanie podsumowania
+        budget  - szacunek wydatków dnia na osobę
+        nomap   - 1 dla dni przelotowych, które nie mają sensownej mapy
+        zone    - "zar" itp. dla dni w innym mieście; takie dni wypadają z widoku "Wszystko"
+        items   - punkty dnia:
+          t   - godzina lub zakres "HH:MM-HH:MM"
+          k   - rodzaj: see | food | walk | metro | info
+          ti  - tytuł punktu
+          tag - etykieta przejazdu: "OBOWIĄZKOWY" | "ZALECANY" | "DO ZASTĄPIENIA SPACEREM"
+          pay - status biletu: "free" | {s:"free",l:"dopisek"} | {s:"paid",l:"15 EUR/os"} | {s:"due",l:"5 EUR/os",v:5}
+          p   - klucz głównego miejsca, sp - klucze kolejnych miejsc po drodze
+          alt - 1, gdy miejsca są alternatywami, a nie sekwencją
+          b   - lista akapitów; prefiksy WENTYL, ADNOTACJA, KOLEJNOŚĆ, UWAGA, ZWERYFIKOWANE stają się labelkami
+   SECTIONS - sekcje pomocnicze na dole: {t: tytuł, h: treść HTML}
+*/
+const P = {
+    dworzec:{n:"Gdańsk Główny",c:[54.3557,18.6440],d:"<p>Główny dworzec kolejowy Gdańska, punkt startu i końca dnia. Neorenesansowy gmach z ceglaną wieżą zegarową powstał w latach 1894–1900, gdy Gdańsk był pruskim miastem portowym. W marcu 1945 spłonął razem z większością Śródmieścia, a po wojnie odbudowano go w dawnym kształcie.</p><p class=\"note\">Do Bramy Wyżynnej i Targu Węglowego idzie się ok. 10 minut przejściem podziemnym pod Podwalem Grodzkim. Tu też zaczyna się SKM do Sopotu.</p>"},
+
+  brama_wyzynna:{n:"Brama Wyżynna",c:[54.3500,18.6483],d:"<p>Wjazd na Drogę Królewską, którą przez Gdańsk przejeżdżali polscy królowie. Bramę zbudowano w latach 70. XVI wieku jako część nowych fortyfikacji, a w 1588 roku Willem van den Blocke ozdobił jej fasadę herbami Prus Królewskich, Rzeczypospolitej i Gdańska. Każdy królewski orszak wjeżdżał właśnie tędy, potem przez Złotą Bramę i Długą do Ratusza.</p><p class=\"note\">Dobry punkt zbiórki, gdy się rozdzielicie. Stąd na jarmark macie kilka kroków.</p>"},
+
+  zlota_brama:{n:"Złota Brama",c:[54.3497,18.6495],d:"<p>Manierystyczna brama z lat 1612–1614, projekt Abrahama van den Blocke. Na attyce stoją alegorie cnót, których miasto oczekiwało od mieszkańców: od zachodu Pokój, Wolność, Bogactwo i Sława, od strony Długiej Zgoda, Sprawiedliwość, Pobożność i Roztropność. Łaciński napis głosi, że zgoda wzmacnia małe państwa, a niezgoda niszczy wielkie. Gdańsk, bogate miasto-państwo pod opieką polskich królów, traktował to dosłownie.</p><p class=\"note\">Zdjęcie zróbcie od strony Długiej, po zmroku brama jest podświetlona.</p>"},
+
+  dluga:{n:"Ulica Długa",c:[54.3490,18.6515],d:"<p>Główna ulica Głównego Miasta i odcinek Drogi Królewskiej. Wąskie, wysokie kamienice z przedprożami należały do kupieckich rodów, które bogaciły się na handlu zbożem płynącym Wisłą do Bałtyku. W 1945 roku zabudowa Głównego Miasta została zniszczona w większości. To, co widzicie, to powojenna odbudowa według dawnych rycin i zdjęć, jedna z najstaranniejszych w Europie.</p><p class=\"note\">Na Długiej są Cafe Ferber i kilka kawiarni na ogrzanie się po drodze.</p>"},
+
+  ratusz:{n:"Ratusz Głównego Miasta",c:[54.3487,18.6533],d:"<p>Gotycko-renesansowy ratusz z XIV wieku, siedziba władz najbogatszego miasta Rzeczypospolitej. Na iglicy wieży stoi złoty posąg króla Zygmunta Augusta z XVI wieku. W środku jest Wielka Sala Rady, zwana Czerwoną, z sufitem Izaaka van den Blocke, na którym Gdańsk przedstawiono jako miasto pod opieką Boga, łączące handel Wisły z morzem. Budynek prawie zniknął w 1945 roku i został odbudowany.</p><p>Dziś to oddział Muzeum Gdańska. Bilet normalny kosztuje ok. 26 zł, zwiedzanie zajmuje ok. 75 minut.</p><p class=\"ok\">Regulamin Muzeum Gdańska wpuszcza zwierzęta w zamkniętych transporterach. Hiro w torbie wejdzie z wami.</p><p class=\"warn\">Wieża widokowa była w maju 2026 zamknięta na remont. Sobotnich godzin w grudniu nie potwierdziłem.</p>"},
+
+  neptun:{n:"Fontanna Neptuna",c:[54.3485,18.6537],d:"<p>Symbol Gdańska i jego związków z morzem. Projekt przypisuje się Abrahamowi van den Blocke, brązowy posąg odlano w 1615 roku, a fontanna popłynęła w 1633. Przed wojną posąg zdjęto i ukryto, na Długi Targ wrócił w 1954 roku. Gdańska legenda mówi, że to Neptun, zdenerwowany wrzucanymi monetami, uderzył trójzębem w wodę i tak powstała złota nalewka Goldwasser.</p>"},
+
+  artus:{n:"Dwór Artusa",c:[54.3484,18.6541],d:"<p>Dom spotkań bractw kupieckich, a od XVIII wieku giełda. Nazwa nawiązuje do legendy o królu Arturze i rycerzach Okrągłego Stołu. W wielkiej sali z gotyckim sklepieniem stoi renesansowy piec kaflowy z 1546 roku, wysoki na 10,64 m. Tu kupcy ubijali interesy, ucztowali i podejmowali królów.</p><p>Oddział Muzeum Gdańska, zwiedzanie ok. 1 godziny. Ceny i sobotnich godzin nie potwierdziłem.</p><p class=\"ok\">Regulamin Muzeum Gdańska wpuszcza zwierzęta w zamkniętych transporterach. Hiro w torbie wejdzie z wami.</p>"},
+
+  zielona_brama:{n:"Zielona Brama",c:[54.3480,18.6561],d:"<p>Koniec Drogi Królewskiej i wyjście nad Motławę. Budowla z lat 1564–1568 w stylu niderlandzkiego renesansu miała być rezydencją królów odwiedzających miasto, choć żaden władca dłużej w niej nie mieszkał. Przez jej przejazdy widać Wyspę Spichrzów i most nad rzeką.</p>"},
+
+  pobrzeze:{n:"Długie Pobrzeże",c:[54.3498,18.6568],d:"<p>Bulwar wzdłuż Motławy, dawne nabrzeże portu rzecznego. Tu przybijały statki ze zbożem, drewnem i towarami z całej Europy, a przez bramy wodne wnoszono ładunki do kamienic. Po zmroku to najlepiej oświetlony fragment miasta, z widokiem na Wyspę Spichrzów i Ołowiankę.</p><p class=\"note\">Przy wietrze od morza robi się tu zimno. Zostawcie spacer nad rzeką na koniec, przed jarmarkiem.</p>"},
+
+  zuraw:{n:"Żuraw",c:[54.3509,18.6574],d:"<p>Średniowieczny dźwig portowy z połowy XV wieku, symbol dawnej potęgi gdańskiego portu. W środku pracowały wielkie koła deptakowe, w których chodzili ludzie, by unieść ładunek kilku ton albo wstawić maszt na statek. Był jednocześnie bramą wodną i elementem fortyfikacji. Należy do Narodowego Muzeum Morskiego.</p><p class=\"ok\">W grudniu 2026 czynny od czwartku do niedzieli, 9:00–17:00, ostatnie wejście godzinę przed zamknięciem.</p><p class=\"warn\">Cenę ok. 20 zł podaje przewodnik, nie strona muzeum. Wejście z psem do sprawdzenia przy kasie.</p>"},
+
+  mariacka:{n:"Ulica Mariacka",c:[54.3496,18.6553],d:"<p>Najbardziej malownicza uliczka Gdańska, od Bramy Mariackiej nad Motławą do Bazyliki. Kamienice mają przedproża, czyli tarasy przed wejściem z kamiennymi balustradami, a z rynien wystają rzygacze w kształcie smoków i ryb. Dziś to ulica pracowni i sklepów z bursztynem, nazywanym w Gdańsku złotem Bałtyku.</p><p class=\"note\">Na Mariackiej są Drukarnia i Cafe Kamienica, dobre na kawę po zmroku.</p>"},
+
+  bazylika:{n:"Bazylika Mariacka",c:[54.3499,18.6531],d:"<p>Jeden z największych ceglanych kościołów świata, budowany w latach 1343–1502. W środku stoi zegar astronomiczny Hansa Düringera z lat 60. XV wieku, który pokazuje fazy Księżyca, znaki zodiaku i kalendarz świętych. Wisi tu kopia Sądu Ostatecznego Memlinga, oryginał jest w Muzeum Narodowym. Ceglana wieża ma ok. 82 m i ponad 400 stopni.</p><p class=\"ok\">Wieża w grudniu: wtorek–sobota 10:10–17:30, niedziela 13:10–17:30. Zwierząt na wieżę wprowadzać nie wolno.</p><p class=\"warn\">Ceny wieży i opłaty za wejście do kościoła nie potwierdziłem.</p>"},
+
+  spichrze:{n:"Wyspa Spichrzów",c:[54.3478,18.6582],d:"<p>Wyspa między Motławą a Nową Motławą, przez stulecia magazyn Gdańska. Stały tu setki spichlerzy na zboże, sól i towary kolonialne, a według miejskich przekazów na noc wyspę zamykano i puszczano po niej psy stróżujące. W 1945 roku zabudowa spłonęła, a dziś w miejscu spichrzy stoją hotele i nowe kamienice.</p><p class=\"note\">Z mostu przy Zielonej Bramie i z bulwaru na wyspie jest najlepszy widok na podświetlone Długie Pobrzeże.</p>"},
+
+  ecs:{n:"Europejskie Centrum Solidarności",c:[54.3612,18.6489],d:"<p>Muzeum i centrum kultury otwarte w 2014 roku obok Stoczni Gdańskiej, gdzie w sierpniu 1980 roku zaczął się strajk, który doprowadził do powstania Solidarności. Budynek przypomina burty statków ze zardzewiałej stali. Na parterze jest bezpłatny ogród zimowy z drzewami, a na dachu taras z widokiem na stocznię. Przed wejściem stoją Brama nr 2 Stoczni i Pomnik Poległych Stoczniowców z 1980 roku.</p><p class=\"ok\">Sobota w grudniu: budynek 10:00–19:00, wystawa stała 10:00–18:00, taras 10:00–20:00 przy dobrej pogodzie.</p><p class=\"note\">Najlepsze ciepłe miejsce bez biletu. Bilet na wystawę ok. 25 zł wg przewodnika.</p><p class=\"warn\">Zasad dla psów nie znalazłem. Zadzwońcie: 58 772 40 00.</p>"},
+
+  m2ws:{n:"Muzeum II Wojny Światowej",c:[54.3562,18.6603],d:"<p>Muzeum otwarte w 2017 roku, kilkaset metrów od miejsca, gdzie 1 września 1939 roku zaczęła się obrona Poczty Polskiej. Wystawa główna leży kilkanaście metrów pod ziemią i opowiada wojnę z perspektywy cywilów, nie tylko armii. Pochylona wieża budynku jest widoczna z Motławy.</p><p class=\"ok\">Sobota: 10:00–18:00, ostatnie wejście 17:00. Bilet 29 zł, ulgowy 22 zł. Pula biletów online na daną godzinę jest ograniczona.</p><p class=\"warn\">Zwierząt wprowadzać nie wolno, także w transporterze. Na zwiedzanie trzeba ok. 3 godzin, więc przy jednym dniu to wybór zamiast reszty popołudnia.</p>"},
+
+  bursztyn:{n:"Muzeum Bursztynu (Wielki Młyn)",c:[54.3526,18.6512],d:"<p>Oddział Muzeum Gdańska w Wielkim Młynie, krzyżackiej budowli z XIV wieku, która była jednym z największych młynów średniowiecznej Europy. Wystawa opowiada historię bałtyckiego bursztynu, od inkluzji z owadami sprzed milionów lat po bursztynowe szachy z końca XVII wieku. Zwiedzanie zajmuje ok. 2 godzin.</p><p>Bilet normalny ok. 37 zł wg przewodnika opartego na stronie muzeum.</p><p class=\"ok\">Zwierzęta w zamkniętym transporterze wejdą, jak w całym Muzeum Gdańska.</p><p class=\"warn\">Sobotnich godzin w grudniu nie potwierdziłem.</p>"},
+
+  narodowe:{n:"Muzeum Narodowe, Sąd Ostateczny",c:[54.3443,18.6577],d:"<p>Oddział Sztuki Dawnej w dawnym klasztorze franciszkanów. Najcenniejszy obraz Gdańska to tryptyk Sąd Ostateczny Hansa Memlinga. W 1473 roku gdański kaper Paul Beneke przechwycił statek, który wiózł obraz do Florencji. Później Napoleon zabrał go do Luwru, a po II wojnie Sowieci do Ermitażu. Do Gdańska wrócił w 1956 roku.</p><p>Wg przewodnika: wtorek–niedziela 10:00–17:00, bilet ok. 20 zł. Ok. 1,3 km na południe od Długiego Targu.</p><p class=\"warn\">Godzin i ceny nie potwierdziłem na stronie muzeum. Z psem raczej nie.</p>"},
+
+  targ_weglowy:{n:"Targ Węglowy, jarmark",c:[54.3510,18.6495],d:"<p>Dawny plac przed murami miasta, gdzie handlowano węglem i drewnem. Dziś główna strefa Jarmarku Bożonarodzeniowego, który w 2025 roku wygrał konkurs Best Christmas Markets in Europe. Tradycja przedświątecznego handlu w Gdańsku sięga XVII wieku.</p><p class=\"ok\">Jarmark trwa od 20 listopada do 23 grudnia 2026. W sobotę 12:00–21:00, wstęp wolny.</p><p class=\"warn\">W sobotę po 15:00 jest bardzo tłoczno, bo jarmark ma jedno główne centrum.</p>"},
+
+  boguslawskiego:{n:"Zakątek Magicznego Pociągu",c:[54.3490,18.6487],d:"<p>Nowa strefa jarmarku na ulicy Bogusławskiego, z gastronomicznym pociągiem złożonym z kontenerów. Dobre miejsce na ciepłe jedzenie, gdy Targ Węglowy jest pełny.</p>"},
+
+  plac_polaka:{n:"Zakątek Teatralny",c:[54.3476,18.6508],d:"<p>Nowa strefa jarmarku na placu Tadeusza Polaka, obok Teatru Szekspirowskiego, z niewielkim foodcourtem. Teatr nawiązuje do szkoły fechtunku, w której w XVII wieku występowali angielscy aktorzy wędrowni.</p>"},
+
+  ogarna:{n:"Ogarna i Garbary",c:[54.3480,18.6520],d:"<p>Domki z rzemiosłem i jedzeniem na fragmencie Ogarnej i Garbar, nowość 2026. Zamykają pierścień jarmarku i są spokojniejsze niż Targ Węglowy.</p><p class=\"note\">Z Hiro to najlepsza część jarmarku.</p>"},
+
+  ferber:{n:"Cafe Ferber",c:[54.3492,18.6508],d:"<p>Kawiarnia i bistro na Długiej 77, z dużymi oknami na deptak. Śniadania serwują najdłużej w okolicy, więc zdążycie po przyjeździe.</p><p>Wg przewodnika kulinarnego: codziennie 9:00–24:00, brunch do 15:00.</p><p class=\"warn\">Godziny z przewodnika, nie ze strony lokalu. Zapytajcie o psa przy rezerwacji.</p>"},
+
+  pikawa:{n:"Pikawa Bistro",c:[54.3500,18.6512],d:"<p>Bistro na Piwnej 16, przy Bazylice Mariackiej. Polski talerz śniadaniowy, jajka po benedyktyńsku i gorąca czekolada.</p><p>Wg przewodnika kulinarnego: 9:00–22:00, brunch do 14:00. W weekend pełno od 11:00.</p><p class=\"warn\">Godziny z przewodnika, nie ze strony lokalu.</p>"},
+
+  drukarnia:{n:"Drukarnia",c:[54.3496,18.6550],d:"<p>Kawiarnia z brunchem w dawnej drukarni przy Mariackiej 36. Kilka metod parzenia kawy i krótka karta śniadaniowa.</p><p class=\"warn\">Godzin nie potwierdziłem. Przewodnik zaleca rezerwację w weekend.</p>"},
+
+  kamienica:{n:"Cafe Kamienica",c:[54.3497,18.6548],d:"<p>Dwupiętrowa kawiarnia w kamienicy przy Mariackiej 37, z ciastami i naleśnikami. Dobre miejsce na rozgrzanie się po zmroku.</p><p>Wg przewodnika kulinarnego: w sobotę 11:00–24:00.</p><p class=\"warn\">Godziny z przewodnika, nie ze strony lokalu.</p>"},
+
+  sopot_skm:{n:"Sopot, stacja SKM",c:[54.4416,18.5636],d:"<p>Stacja kolejki SKM w Sopocie, ok. 20 minut jazdy z Gdańska Głównego. Ze stacji w dół ulicą Bohaterów Monte Cassino dochodzi się do mola w ok. 10 minut.</p><p class=\"note\">SKM jeździ co 10–15 minut między 5:00 a 20:00.</p>"},
+
+  monte_cassino:{n:"Monte Cassino i Krzywy Domek",c:[54.4442,18.5657],d:"<p>Deptak Sopotu, zwany Monciakiem, prowadzi od stacji do mola. W XIX wieku Sopot był modnym uzdrowiskiem, do którego zjeżdżali gdańszczanie i goście z Berlina. Krzywy Domek z 2004 roku, inspirowany rysunkami bajkowymi, stał się jednym z najczęściej fotografowanych budynków w Polsce.</p><p class=\"note\">Na deptaku są Pinokio i Browar Miejski, jeśli jecie w Sopocie.</p>"},
+
+  sopot_molo:{n:"Molo w Sopocie",c:[54.4467,18.5712],d:"<p>Najdłuższe drewniane molo w Europie, ma ponad 500 metrów. Pierwszy pomost powstał tu w 1827 roku z inicjatywy Jana Jerzego Haffnera, założyciela uzdrowiska. Z końca mola widać Gdynię, Hel i zatokę, a zimą morze bywa zupełnie szare i puste.</p><p class=\"ok\">Poza sezonem wejście jest bezpłatne. W 2025 roku płatny sezon trwał od 11 kwietnia do 30 września. W zeszłym sezonie zimowym działało tu lodowisko od 6 grudnia.</p><p class=\"warn\">Przy silnym wietrze molo bywa zamykane. Zasady dla psów na molo sprawdźcie przy wejściu.</p>"},
+
+  pinokio:{n:"Pinokio, Sopot",c:[54.4448,18.5667],d:"<p>Restauracja z kuchnią polską i włoską przy Monte Cassino 45. Pizza, makarony, dania mięsne i rybne.</p><p class=\"warn\">Otwarcie od 11:00 wg serwisu z restauracjami, nie ze strony lokalu.</p>"},
+
+  brzezno_molo:{n:"Molo w Brzeźnie",c:[54.4106,18.6294],d:"<p>Gdańskie molo w Brzeźnie, dawnym kąpielisku gdańszczan, które Niemcy nazywali Brösen. Pierwszy pomost powstał tu w XIX wieku, dziś molo ma 136 metrów i przeszło niedawno remont. Przy dobrej widoczności widać Sopot, Gdynię i Hel. Brzeźno opisywał Günter Grass w Blaszanym bębenku.</p><p class=\"warn\">Przy silnym wietrze molo bywa zamykane. Tramwaj sprawdźcie w Jakdojade, przystanek końcowy Brzeźno Dom Zdrojowy.</p>"},
+
+  park_brzezno:{n:"Park Brzeźnieński",c:[54.4093,18.6340],d:"<p>Nadmorski park od starego Domu Zdrojowego w stronę falochronu Zachodniego. W piasku leżą na wpół zakopane niemieckie fortyfikacje artyleryjskie z końca XIX wieku, a dalej widać terminal portu. Krótka pętla z wyjściem prosto na plażę.</p><p class=\"note\">Spacer plażą do Jelitkowa ma 4 km w jedną stronę. Dla małego psa za długi.</p>"},
+
+};
+
+const DAYS = [
+    {
+    id:"d1", date:"2026-12-19", n:"Sob 19", t:"Gdańsk w jeden dzień",
+    sub:"Pociąg ok. 10:30, dwie godziny dnia na morze albo muzeum, po zmroku Trakt Królewski i jarmark, powrót do Poznania przed 23:00.",
+    budget:"ok. 290–380 zł/os",
+    items:[
+      {t:"09:30-10:10", k:"info", ti:"Marcin w Poznaniu, wyjście na dworzec",
+       b:["Marcin jest u ciebie najpóźniej o 10:00. Przed wyjściem krótki spacer z Hiro, 10–15 minut.",
+          "ADNOTACJA: Spakuj transporter albo torbę dla małego psa, smycz, wodę, składaną miskę, karmę w mikro kawałkach i kocyk. Lista jest w sekcji Pies w podróży."]},
+      {t:"ok. 10:30", k:"metro", ti:"Pociąg Poznań Główny → Gdańsk Główny", tag:"OBOWIĄZKOWY",
+       b:["Najszybsze połączenie jedzie dziś ok. 2 h 45 min. Godzina 10:30 jest orientacyjna.",
+          "UWAGA: Od 13 grudnia 2026 obowiązuje nowy rozkład PKP Intercity. Kup bilety, gdy ruszy sprzedaż.",
+          "ADNOTACJA: Hiro w transporterze jedzie za darmo i bez kagańca. Bez transportera bilet na psa kosztuje 11,90 zł, u konduktora 20 zł więcej, a regulamin wymaga smyczy i kagańca przy sobie.",
+          "WENTYL: Jeśli złapiecie wcześniejszy pociąg, każda godzina daje więcej światła dziennego nad morzem."]},
+      {t:"ok. 13:15", k:"metro", ti:"Przyjazd, Gdańsk Główny", p:"dworzec",
+       b:["Najpierw kwadrans dla Hiro po podróży. Potem 10 minut pieszo na Długą albo prosto na SKM, jeśli wybieracie morze."]},
+      {t:"13:20-14:15", k:"food", ti:"Jedzenie na start i decyzja o popołudniu", p:"ferber", sp:["pikawa","drukarnia"], alt:1,
+       b:["ADNOTACJA: Przy jedzeniu ustalcie jedno: morze za dnia czy ciepłe miejsce. Słońce zachodzi o 15:22, więc na morze macie ok. godziny i kwadransa.",
+          "KOLEJNOŚĆ: Jeśli wybieracie Sopot, jedzcie dopiero tam, na Monte Cassino. Zyskacie pół godziny światła.",
+          "UWAGA: Sobota przed świętami. Zarezerwujcie stolik na ok. 13:30 i zapytajcie, czy wpuszczają psa."]},
+      {t:"14:00-15:25", k:"walk", ti:"Wariant A: morze za dnia, Sopot albo Brzeźno", p:"sopot_molo", sp:["sopot_skm","monte_cassino","pinokio","brzezno_molo","park_brzezno"], alt:1, pay:{s:"free",l:"molo poza sezonem"},
+       b:["Wybierzcie jedno miejsce. Sopot: SKM z Gdańska Głównego ok. 20 min, ze stacji do mola 10 min pieszo. Brzeźno: tramwaj do pętli Brzeźno Dom Zdrojowy.",
+          "ZWERYFIKOWANE: Psy mogą być na plaży w Sopocie poza latem, ale nie mogą wchodzić do wody.",
+          "UWAGA: Przy silnym wietrze oba mola bywają zamykane. Sprawdźcie prognozę rano.",
+          "WENTYL: Przy zimnie i wietrze odpuśćcie morze w całości i weźcie wariant B."]},
+      {t:"14:15-17:00", k:"see", ti:"Wariant B: ciepłe miejsce pod dachem", p:"ecs", sp:["zuraw","bursztyn","ratusz","artus","bazylika","narodowe","m2ws"], alt:1, pay:{s:"due",l:"0–37 zł/os, zależnie od miejsca"},
+       b:["Pierwszy wybór to ECS: ogród zimowy i taras są bezpłatne, budynek czynny do 19:00. Wystawa stała do 18:00.",
+          "ADNOTACJA: Muzeum Gdańska, czyli Ratusz, Dwór Artusa i Muzeum Bursztynu, wpuszcza zwierzęta w zamkniętym transporterze. Z Hiro w torbie wejdziecie razem.",
+          "UWAGA: Muzeum II Wojny Światowej nie wpuszcza zwierząt wcale, także w transporterze. Tam zwiedzacie na zmianę.",
+          "ADNOTACJA: Muzeum II Wojny Światowej wymaga ok. 3 godzin. Przy jednym dniu zjada całe popołudnie.",
+          "WENTYL: Żuraw zwiedzicie w 30–40 minut, a Bazylikę od środka w kwadrans."]},
+      {t:"15:22", k:"info", ti:"Zachód słońca",
+       b:["Od tej chwili najlepiej wyglądają podświetlone ulice i Motława. Jeśli jesteście nad morzem, wracajcie do Gdańska."]},
+      {t:"16:00-17:30", k:"walk", ti:"Trakt Królewski i Motława po zmroku", p:"brama_wyzynna", sp:["zlota_brama","dluga","ratusz","neptun","artus","zielona_brama","spichrze","pobrzeze","zuraw","mariacka","bazylika"], pay:{s:"free",l:"z zewnątrz"},
+       b:["Pętla ok. 2–3 km. Wszystko bezpłatne z zewnątrz i dobrze oświetlone. Gdy Hiro się zmęczy, niesiecie go w torbie.",
+          "KOLEJNOŚĆ: Od Bramy Wyżynnej przez Długą do Zielonej Bramy, most na Wyspę Spichrzów po widok, potem Długie Pobrzeże i Mariacką z powrotem pod Bazylikę.",
+          "WENTYL: Przy zmęczonym Hiro skróćcie do Długiej i Długiego Targu, ok. 1 km."]},
+      {t:"17:00-19:30", k:"see", ti:"Jarmark Bożonarodzeniowy", p:"targ_weglowy", sp:["boguslawskiego","plac_polaka","ogarna"], pay:"free",
+       b:["ZWERYFIKOWANE: W sobotę 19 grudnia jarmark działa 12:00–21:00, wstęp wolny.",
+          "UWAGA: Ostatni weekend przed świętami i tłum po 15:00. W ścisku weźcie Hiro na ręce albo do torby. Na bruku leżą resztki jedzenia, a on zjada wszystko z ziemi.",
+          "KOLEJNOŚĆ: Z Hiro zacznijcie od Ogarnej i Garbar, a Targ Węglowy przejdźcie na końcu, w drodze na dworzec."]},
+      {t:"18:00-19:15", k:"food", ti:"Kolacja i jedzenie na drogę", p:"kamienica", sp:["boguslawskiego","ferber"], alt:1,
+       b:["Ciepła kolacja w kawiarni albo jedzenie z jarmarku. Kupcie coś na pociąg, jedziecie ponad 2,5 godziny.",
+          "UWAGA: Żadnych jarmarkowych przysmaków dla Hiro przy wrażliwym żołądku."]},
+      {t:"19:30-19:45", k:"walk", ti:"Na dworzec", p:"dworzec", tag:"DO ZASTĄPIENIA SPACEREM",
+       b:["Z Targu Węglowego ok. 10 minut pieszo. Tramwaj nie ma tu sensu.",
+          "UWAGA: Wyjdźcie z jarmarku najpóźniej o 19:35, nawet jeśli coś jeszcze trwa."]},
+      {t:"ok. 20:00", k:"metro", ti:"Pociąg Gdańsk Główny → Poznań Główny", p:"dworzec", tag:"OBOWIĄZKOWY",
+       b:["Godzina orientacyjna. Liczy się przyjazd do Poznania przed 23:00.",
+          "ADNOTACJA: Hiro w transporterze jedzie bez biletu. Bez transportera kupcie bilet na psa razem z biletem na przejazd."]},
+      {t:"ok. 22:45", k:"info", ti:"Przyjazd do Poznania",
+       b:["Krótki spacer z Hiro przed snem. W niedzielę spa w Poznaniu, Hiro zostaje w domu."]}
+    ]
+  }
+
+];
+
+const SECTIONS = [
+    {t:"Trasy w Google Maps", h:"<p>Każdy link otwiera trasę w aplikacji Google Maps na telefonie, z nawigacją i aktualnymi rozkładami. Pojedyncze miejsca otwiera przycisk Nawiguj.</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3557,18.6440&destination=54.4467,18.5712&travelmode=transit\" target=\"_blank\" rel=\"noopener\"><b>Dworzec → molo w Sopocie</b></a><br>komunikacja, SKM</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3557,18.6440&destination=54.4106,18.6294&travelmode=transit\" target=\"_blank\" rel=\"noopener\"><b>Dworzec → molo w Brzeźnie</b></a><br>komunikacja, tramwaj</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3557,18.6440&destination=54.3612,18.6489&travelmode=walking\" target=\"_blank\" rel=\"noopener\"><b>Dworzec → ECS</b></a><br>pieszo</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3557,18.6440&destination=54.3526,18.6512&travelmode=walking\" target=\"_blank\" rel=\"noopener\"><b>Dworzec → Muzeum Bursztynu</b></a><br>pieszo</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3500,18.6483&destination=54.3499,18.6531&travelmode=walking&waypoints=54.3485,18.6537%7C54.3480,18.6561%7C54.3509,18.6574\" target=\"_blank\" rel=\"noopener\"><b>Trakt Królewski i Motława</b></a><br>pieszo, Brama Wyżynna → Neptun → Zielona Brama → Żuraw → Bazylika</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3480,18.6520&destination=54.3510,18.6495&travelmode=walking&waypoints=54.3476,18.6508%7C54.3490,18.6487\" target=\"_blank\" rel=\"noopener\"><b>Jarmark</b></a><br>pieszo, Ogarna → plac Polaka → Bogusławskiego → Targ Węglowy</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3510,18.6495&destination=54.3557,18.6440&travelmode=walking\" target=\"_blank\" rel=\"noopener\"><b>Targ Węglowy → dworzec</b></a><br>pieszo, ok. 10 min</p>"},
+  {t:"Bilety i rezerwacje", h:"<p><b>Do kupienia:</b> pociąg Poznań–Gdańsk ok. 10:30 i Gdańsk–Poznań ok. 20:00, gdy ruszy sprzedaż na nowy rozkład. Hiro w transporterze jedzie za darmo. Bez transportera bilet na psa 11,90 zł do każdego przejazdu.</p><p><b>Do zarezerwowania:</b> stolik na ok. 13:30, z pytaniem o psa.</p><p><b>Bilety do muzeów:</b> kupujecie na miejscu. Muzeum II Wojny Światowej sprzedaje online tylko część puli na daną godzinę.</p><p><b>Bezpłatne:</b> jarmark, Trakt Królewski z zewnątrz, molo w Sopocie poza sezonem, ogród zimowy i taras ECS.</p>"},
+  {t:"Pies w podróży", h:"<p><b>Najprościej: transporter albo torba.</b> Mały pies w transporterze jedzie w PKP Intercity za darmo i bez kagańca, wchodzi też do oddziałów Muzeum Gdańska.</p><p><b>PKP Intercity bez transportera:</b> bilet na psa 11,90 zł, u konduktora 20 zł więcej. Regulamin wymaga smyczy i kagańca przy sobie. Pies nie może leżeć na siedzeniach.</p><p><b>SKM do Sopotu:</b> psy jeżdżą za darmo od marca 2024. Bez transportera przepisy wymagają smyczy i kagańca, w transporterze Hiro jedzie bez nich.</p><p><b>Muzea:</b> Muzeum Gdańska (Ratusz, Dwór Artusa, Muzeum Bursztynu) wpuszcza zwierzęta w zamkniętym transporterze. Muzeum II Wojny Światowej nie wpuszcza ich wcale. Na wieżę Mariacką zwierząt wprowadzać nie wolno. W ECS zasad nie znalazłem, telefon 58 772 40 00.</p><p><b>Plaża w Sopocie:</b> poza latem psy mogą wejść, ale nie do wody.</p><p><b>Jedzenie Hiro:</b> własna karma w mikro kawałkach, woda, składana miska. Nic z jarmarku.</p><p><b>Spacery:</b> krótko, 10–15 minut, z przerwami w lokalu. Kocyk na uspokojenie w pociągu i w tłumie.</p>"},
+  {t:"Transport i budżet", h:"<p><b>Pociągi:</b> Poznań–Gdańsk ok. 2 h 45 min. Bilet w 2. klasie od ok. 82 zł w obecnym rozkładzie, nowe ceny po 13 grudnia.</p><p><b>SKM:</b> Gdańsk Główny–Sopot ok. 20 minut, ok. 8 zł, kursy co 10–15 minut między 5:00 a 20:00. Bilety w automatach na peronie albo w Jakdojade.</p><p><b>Tramwaj do Brzeźna:</b> do pętli Brzeźno Dom Zdrojowy, linię sprawdźcie w Jakdojade.</p><p><b>Pieszo:</b> dworzec–Brama Wyżynna 10 minut, pętla po Głównym Mieście 2–3 km.</p><p><b>Szacunek na osobę:</b> pociągi ok. 165 zł, SKM ok. 16 zł, jedzenie 100–150 zł, muzeum 0–37 zł, bilety psa 0–12 zł na osobę. Razem ok. 290–380 zł.</p>"},
+  {t:"Co sprawdzić dzień przed", h:"<p>Godziny pociągów w nowym rozkładzie i peron odjazdu.</p><p>Prognozę wiatru nad zatoką. Przy silnym wietrze mola są zamykane, a wariant A traci sens.</p><p>Potwierdzenie stolika na 13:30.</p><p>Bilety offline w telefonie i powerbank, bo na mrozie bateria pada szybciej.</p><p>Rzeczy Hiro: transporter lub torba, smycz, woda, miska, karma, kocyk.</p>"},
+  {t:"Co wypadło z planu i dlaczego", h:"<p><b>Nocleg w hotelu ze spa w Gdańsku.</b> Zastąpiony powrotem tego samego dnia i spa w Poznaniu, bo z psem w gdańskich hotelach spa trzeba by korzystać na zmianę.</p><p><b>Spacer plażą z Brzeźna do Jelitkowa.</b> 4 km w jedną stronę, za dużo dla Hiro.</p><p><b>Koncerty z biletami</b> (Candlelight, I Like Chopin o 20:30). Wymagają rezerwacji albo kolidują z pociągiem o 20:00.</p><p><b>Westerplatte i Oliwa.</b> Za daleko przy dwóch godzinach światła dziennego.</p><p><b>Pierogarnia Stary Młyn i Bar Mleczny Stągiewna.</b> Nie potwierdziłem adresów i godzin.</p>"},
+  {t:"Źródła", h:"<p>Zweryfikowane w listopadzie 2026: <a href=\"https://ecs.gda.pl/en/plan-your-visit/opening-hours/\">ECS, godziny</a>, <a href=\"https://muzeum1939.pl/en/node/43\">Muzeum II WŚ, godziny</a>, <a href=\"https://muzeum1939.pl/en/tickets/44.html\">Muzeum II WŚ, bilety</a>, <a href=\"https://muzeum1939.pl/en/node/50\">Muzeum II WŚ, regulamin</a>, <a href=\"https://muzeumgdansk.pl/zaplanuj-wizyte/regulamin-zwiedzania/\">Muzeum Gdańska, regulamin</a>, <a href=\"https://mariacki.com/wp-content/uploads/regulamin-wiezy-2026-pl.pdf\">Wieża Mariacka, regulamin 2026</a>, <a href=\"https://nmm.pl/en/godziny-otwarcia/\">NMM, Żuraw</a>, <a href=\"https://www.intercity.pl/pl/site/dla-pasazera/oferty/krajowe/przewoz-psa.html\">PKP Intercity, przewóz psa</a>, <a href=\"https://www.rmf24.pl/regiony/trojmiasto/news-w-trojmiescie-psy-beda-mogly-jezdzic-koleja-tym-razem-za-dar,nId,7357635\">psy w SKM za darmo</a>, <a href=\"https://www.se.pl/trojmiasto/gdansk-przygotowuje-sie-do-jarmarku-w-tym-roku-szykuja-sie-zmiany-w-lokalizacjach-aa-pFEt-b6cf-152r.html\">jarmark 2026</a>, <a href=\"https://ondatravel.pl/turystyka/city-break-z-gdanska/jarmarki-swiateczne-2026-z-gdanska/\">godziny jarmarku</a>, <a href=\"https://halloween.friko.net/slonce/19-12\">zachód słońca</a>.</p><p>Z przewodników, pewność średnia: <a href=\"https://zywygdansk.pl/wszystkie-muzea-w-gdansku-mapa-ceny-i-godziny-otwarcia-2026/\">ceny muzeów</a>, <a href=\"https://glosgdanska.pl/info/muzeum-gdanska-bilety-godziny-oddzialy-i-zwiedzanie\">Muzeum Gdańska</a>, <a href=\"https://tablejourney.com/poland/gdansk/brunch/sunday/\">lokale na Głównym Mieście</a>, <a href=\"https://www.national-geographic.pl/traveler/kierunki/molo-w-sopocie-znowu-platne-koniec-z-wejsciami-za-darmo/\">molo w Sopocie</a>.</p>"}
+
+];
+
+/* ============ RENDER ============ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+/* Konfiguracja wyjazdu - jedyne miejsce, w którym trzeba zmienić wartości techniczne */
+const KEY="gdansk2026.v1";     // np. "lizbona2027.v1" - własny klucz na odhaczenia w przeglądarce
+const WALUTA="zł/os";        // np. "EUR/os", "zł/os"
+const SRODEK=[54.3510,18.6530];   // [lat, lon] głównego miasta, startowy widok mapy
+/* labelki: rodzaj punktu, etykieta przejazdu, adnotacje w rozwinięciach */
+const KIND={see:"Zwiedzanie",food:"Jedzenie",walk:"Spacer",metro:"Transport",info:"Logistyka"};
+const KCOL={see:"#5aa9e6",food:"#dfae55",walk:"#79c99a",metro:"#a48ee0",info:"#93a1ae"};
+const TAGCLS=t=>/OBOWIĄZKOWY/.test(t)?"must":/ZALECANY/.test(t)?"rec":"opt";
+const NOTE={WENTYL:["note","Wentyl"],ADNOTACJA:["note","Adnotacja"],"KOLEJNOŚĆ":["note","Kolejność"],
+  UWAGA:["warn","Uwaga"],ZWERYFIKOWANE:["ok","Zweryfikowane"]};
+/* status biletu przy atrakcjach: bezpłatne / opłacone / do zapłaty na miejscu */
+function payLab(p){
+  if(!p)return "";
+  if(p==="free")return `<span class="lab free">Bezpłatne</span>`;
+  if(p.s==="paid")return `<span class="lab paid">Opłacone${p.l?" "+esc(p.l):""}</span>`;
+  if(p.s==="due")return `<span class="lab due">Do zapłaty ${esc(p.l)}</span>`;
+  if(p.s==="free")return `<span class="lab free">Bezpłatne${p.l?" "+esc(p.l):""}</span>`;
+  return "";
+}
+/* pierwsze zdanie opisu miejsca, do listy pod punktem i do popupu na mapie */
+function oneLine(k){
+  const txt=(P[k].d.split("<p>")[0]||"").replace(/<[^>]*>/g,"").trim();
+  const ABBR=/^(ok|np|in|ul|św|itd|itp|tzn|godz|min|nr|w|r|m|tys|proc|kw)$/i;
+  for(let i=0;i<txt.length;i++){
+    if(!/[.!?]/.test(txt[i]))continue;
+    const word=txt.slice(0,i).split(/[\s(.]/).pop();
+    if(ABBR.test(word))continue;            // ok., m.in., XIX w. itd. nie kończą zdania
+    if(i===txt.length-1)return txt;
+    if(/^\s+[A-ZĄĆĘŁŃÓŚŹŻ]/.test(txt.slice(i+1,i+3)))return txt.slice(0,i+1);
+  }
+  return txt;
+}
+function bullet(x){
+  const m=x.match(/^(WENTYL|ADNOTACJA|KOLEJNOŚĆ|UWAGA|ZWERYFIKOWANE)\s*:?\s*/);
+  if(m){const [c,l]=NOTE[m[1]];return `<p><span class="lab ${c}">${l}</span>${esc(x.slice(m[0].length))}</p>`;}
+  return `<p>${esc(x)}</p>`;
+}
+/* opisy miejsc: klasy warn/ok/note zamieniamy na labelki */
+function decorate(html){
+  const L={warn:"Uwaga",ok:"Zweryfikowane",note:"Wskazówka"};
+  return html.replace(/<p class="(warn|ok|note)">\s*(?:zweryfikowane:\s*|uwaga:\s*|wskazówka:\s*)?/gi,
+    (m,c)=>`<p class="${c.toLowerCase()}"><span class="lab ${c.toLowerCase()}">${L[c.toLowerCase()]}</span>`);
+}
+/* zapis stanu: localStorage bywa niedostępny przy pliku otwartym lokalnie (file://),
+   w trybie prywatnym albo w podglądzie pliku w aplikacji - wtedy działamy dalej, tylko bez pamięci */
+let storageOK=true;
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){storageOK=false;}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){storageOK=false;flagStorage();}};
+function flagStorage(){
+  const el=document.getElementById("storewarn");
+  if(el&&!storageOK)el.style.display="block";
+}
+const navUrl=c=>`https://www.google.com/maps/dir/?api=1&destination=${c[0]},${c[1]}`;
+
+/* day nav */
+$("#daynav").innerHTML=DAYS.map(d=>`<li><a href="#${d.id}" data-nav="${d.id}"><span class="d">${d.n.split(" ")[0]}</span> ${d.n.split(" ")[1]}</a></li>`).join("");
+
+/* days */
+$("#days").innerHTML=DAYS.map((d,di)=>{
+  const items=d.items.map((it,ii)=>{
+    const id=`${d.id}_${ii}`;
+    const done=state[id]?" done":"";
+    const hasBody=it.b&&it.b.length;
+    const places=[]; if(it.p)places.push(it.p); if(it.sp)it.sp.forEach(k=>places.push(k));
+    const subs=places.length?`<div class="subwrap${state["sub:"+id]?" closed":""}" id="s_${id}">
+        <button class="subtoggle" data-subtoggle="${id}"><span class="c"></span>${it.alt?`Do wyboru (${places.length})`:places.length>1?`Miejsca po drodze (${places.length})`:"Miejsce"}</button>
+        <ul class="subs">${places.map(k=>`<li><span class="sdot"></span>
+          <button class="plink" data-place="${k}" data-from="${id}">${esc(P[k].n)}</button>
+          <span class="subd">${esc(oneLine(k))}</span>
+          <a class="subnav" href="${navUrl(P[k].c)}" target="_blank" rel="noopener">Nawiguj</a>
+        </li>`).join("")}</ul>
+      </div>`:"";
+    const body=hasBody?`<div class="itbody" id="b_${id}">${it.b.map(bullet).join("")}</div>`:"";
+    return `<li class="it ${it.k}${done}${hasBody&&!state["cl:"+id]?" open":""}" id="${id}" data-time="${it.t}">
+      <span class="dot"></span>
+      <div class="ithead">
+        <input class="ck" type="checkbox" data-ck="${id}"${state[id]?" checked":""} aria-label="Odhacz">
+        <button class="ittext" data-toggle="${id}">
+          <span class="ittime">${esc(it.t)}</span><span class="lab ${it.k}">${KIND[it.k]}</span>${it.tag?`<span class="lab ${TAGCLS(it.tag)}">${esc(it.tag)}</span>`:""}${payLab(it.pay)}
+          <span class="ittitle">${esc(it.ti)}</span>
+        </button>
+        ${hasBody?`<button class="itmore" data-toggle="${id}" aria-label="Rozwiń">&#9662;</button>`:""}
+      </div>${body}${subs}</li>`;
+  }).join("");
+  return `<section class="day closed" id="${d.id}" data-date="${d.date}">
+    <button class="dayhead" data-day="${d.id}">
+      <span class="num">${String(di+1).padStart(2,"0")}</span>
+      <span class="tt"><h2>${esc(d.n)} &middot; ${esc(d.t)}<span class="lab pastlab">minęło</span></h2><span class="sub">${esc(d.sub)}</span></span>
+      <span class="caret"></span>
+    </button>
+    <div class="daybody">
+      <div class="daymeta">
+        <span class="tag b">${esc(d.budget)}</span>
+        ${(()=>{const v=d.items.reduce((a,i)=>a+((i.pay&&i.pay.s==="due"&&i.pay.v)||0),0);
+          return v?`<span class="tag" style="color:var(--rojo);border-color:rgba(227,105,90,.4)">bilety do kupienia na miejscu: ${String(v.toFixed(2)).replace(".",",")} ${WALUTA}</span>`:"";})()}
+        <span class="tag progress" data-prog="${d.id}"></span>
+        ${d.nomap?"":`<span class="tag"><button class="minibtn" style="border:0;padding:0;background:none" data-mapday="${d.id}">Pokaż na mapie</button></span>`}
+      </div>
+      <ul class="tl">${items}</ul>
+    </div></section>`;
+}).join("");
+
+/* sections */
+$("#sections").innerHTML=SECTIONS.map(s=>`<details class="sec"><summary>${esc(s.t)}</summary><div class="secbody">${s.h}</div></details>`).join("");
+
+/* chips */
+/* dni czysto przelotowe (sobota, piątek) nie mają mapy */
+$("#chips").innerHTML=DAYS.filter(d=>!d.nomap).map(d=>`<button class="chip" data-chip="${d.id}" aria-pressed="false">${esc(d.n)}</button>`).join("")
+  +`<button class="chip" data-chip="all" aria-pressed="false">Wszystko</button>`;
+
+/* progress */
+function prog(){
+  DAYS.forEach(d=>{
+    const tot=d.items.length, done=d.items.filter((_,i)=>state[`${d.id}_${i}`]).length;
+    const el=document.querySelector(`[data-prog="${d.id}"]`);
+    if(el)el.textContent=`${done}/${tot} odhaczone`;
+  });
+}
+prog();
+
+/* ============ MAPA ============ */
+let map=null, layer=null, useSchematic=false, currentDay=null;
+
+function dayPoints(dayId){
+  const out=[];
+  /* Widok "Wszystko" pokazuje tylko dni z głównej strefy: dzień w innym mieście oddalonym o setki
+     kilometrów rozciągnąłby kadr na pół kraju. Takie dni oznacza się polem zone i mają własny chip. */
+  const days = dayId==="all"?DAYS.filter(d=>!d.zone&&!d.nomap):DAYS.filter(d=>d.id===dayId);
+  const strefaDnia = (DAYS.find(d=>d.id===dayId)||{}).zone;
+  days.forEach(d=>d.items.forEach((it,ii)=>{
+    const keys=[]; if(it.p)keys.push(it.p); if(it.sp)it.sp.forEach(k=>keys.push(k));
+    keys.forEach(k=>{
+      // dzień w Saragossie rysujemy bez madryckich końcówek (pociąg), inaczej mapa obejmuje pół Hiszpanii
+      /* Dzień w innej strefie rysujemy bez punktów z miasta bazowego (np. dworzec, z którego
+         wyjeżdżamy), bo inaczej mapa obejmie trasę międzymiastową zamiast samego zwiedzania. */
+      if(strefaDnia && !(P[k].strefa===strefaDnia)) return;
+      if(out.length && out[out.length-1].k===k) return;
+      out.push({k,t:it.t,ti:it.ti,kind:it.k,day:d.id,idx:`${d.id}_${ii}`});
+    });
+  }));
+  return out;
+}
+function initMap(){
+  if(typeof L==="undefined"){useSchematic=true;$("#toggleMap").textContent="Mapa";$("#maphint").textContent="Brak internetu: schemat rozmieszczenia punktów (proporcje zachowane, brak ulic).";return;}
+  map=L.map("map",{scrollWheelZoom:false}).setView(SRODEK,14);
+  const ESRI="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+  const base=L.tileLayer(ESRI+"World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{
+    maxZoom:19,maxNativeZoom:16,attribution:"Kafelki &copy; Esri, dane &copy; współtwórcy OpenStreetMap i inni"
+  }).addTo(map);
+  L.tileLayer(ESRI+"World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,maxNativeZoom:16}).addTo(map);
+  let okTiles=0, badTiles=0;
+  base.on("tileload",()=>{okTiles++;});
+  base.on("tileerror",()=>{
+    badTiles++;
+    if(badTiles>=6&&okTiles===0&&!useSchematic){
+      useSchematic=true;$("#toggleMap").textContent="Mapa online";
+      drawSchematic(dayPoints(currentDay||"all"),currentDay||"all");
+      $("#maphint").textContent="Kafelki mapy nie dotarły, pokazuję schemat. Trasy są w sekcji Trasy w Google Maps.";
+    }
+  });
+  layer=L.layerGroup().addTo(map);
+}
+function drawMap(dayId){
+  currentDay=dayId;
+  const pts=dayPoints(dayId);
+  if(useSchematic||!map){drawSchematic(pts,dayId);return;}
+  layer.clearLayers();
+  if(!pts.length){return;}
+  const latlngs=pts.map(p=>P[p.k].c);
+  if(dayId!=="all"){
+    L.polyline(latlngs,{color:"#5aa9e6",weight:2,opacity:.55,dashArray:"5,6"}).addTo(layer);
+  }
+  pts.forEach((p,i)=>{
+    const place=P[p.k];
+    const one=oneLine(p.k);
+    const col=KCOL[p.kind]||KCOL.info;
+    const ic=L.divIcon({className:"",html:`<div style="width:24px;height:24px;border-radius:50%;background:${col};color:#06131d;font:600 11px/24px ui-monospace,monospace;text-align:center;border:2px solid #0f1216;box-shadow:0 0 0 1px ${col}">${dayId==="all"?"":i+1}</div>`,iconSize:[24,24],iconAnchor:[12,12]});
+    L.marker(place.c,{icon:ic}).addTo(layer).bindPopup(
+      `<span class="pt">${esc(p.t)}</span><b>${esc(place.n)}</b>
+       <span class="lab ${p.kind}">${KIND[p.kind]}</span><br>${esc(one)}<br>
+       <a href="#" data-pop="${p.k}" data-from="${p.idx}">Szczegóły</a> &middot;
+       <a href="${navUrl(place.c)}" target="_blank" rel="noopener">Nawiguj</a>`);
+  });
+  const b=L.latLngBounds(latlngs).pad(.2);
+  map.fitBounds(b,{maxZoom:15});
+}
+/* --- schemat offline na canvasie: zoom, pan, klikalne punkty --- */
+const SC={pts:[],dayId:null,sc:1,tx:0,ty:0,w:0,h:0,dpr:1,minsc:1,ready:false};
+function worldXY(c,midLat){ // prosta projekcja z korektą cos(lat), 1 jednostka ~ 1 km
+  const kx=111.32*Math.cos(midLat*Math.PI/180);
+  return [c[1]*kx, -c[0]*110.57];
+}
+function schemPrepare(pts){
+  const mid=pts.reduce((a,p)=>a+P[p.k].c[0],0)/pts.length;
+  SC.pts=pts.map((p,i)=>{const [x,y]=worldXY(P[p.k].c,mid);return {...p,x,y,i,name:P[p.k].n,col:KCOL[p.kind]||KCOL.info};});
+}
+function schemFit(){
+  if(!SC.pts.length)return;
+  const pad=46;
+  const xs=SC.pts.map(p=>p.x), ys=SC.pts.map(p=>p.y);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const dx=(x1-x0)||0.4, dy=(y1-y0)||0.4;
+  SC.sc=Math.min((SC.w-2*pad)/dx,(SC.h-2*pad)/dy);
+  SC.minsc=SC.sc*0.6;
+  SC.tx=SC.w/2-((x0+x1)/2)*SC.sc;
+  SC.ty=SC.h/2-((y0+y1)/2)*SC.sc;
+  schemDraw();
+}
+function schemDraw(){
+  const cv=$("#scanvas"); if(!cv||!SC.pts.length)return;
+  const ctx=cv.getContext("2d");
+  ctx.setTransform(SC.dpr,0,0,SC.dpr,0,0);
+  ctx.clearRect(0,0,SC.w,SC.h);
+  ctx.fillStyle="#161b22";ctx.fillRect(0,0,SC.w,SC.h);
+  const S=p=>[p.x*SC.sc+SC.tx, p.y*SC.sc+SC.ty];
+  // skala odległości
+  const km=SC.sc>260?0.2:SC.sc>120?0.5:SC.sc>50?1:2;
+  ctx.strokeStyle="#2a333e";ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(14,SC.h-16);ctx.lineTo(14+km*SC.sc,SC.h-16);ctx.stroke();
+  ctx.fillStyle="#93a1ae";ctx.font="10px ui-monospace,monospace";
+  ctx.textAlign="left";ctx.fillText(km<1?`${km*1000} m`:`${km} km`,14,SC.h-22);
+  // trasa
+  if(SC.dayId!=="all"&&SC.pts.length>1){
+    ctx.strokeStyle="rgba(90,169,230,.5)";ctx.lineWidth=1.6;ctx.setLineDash([5,6]);
+    ctx.beginPath();SC.pts.forEach((p,i)=>{const[a,b]=S(p);i?ctx.lineTo(a,b):ctx.moveTo(a,b);});
+    ctx.stroke();ctx.setLineDash([]);
+  }
+  // etykiety z prostym unikaniem kolizji
+  const boxes=[];
+  const fits=(x,y,w,h)=>{
+    if(x<2||y<2||x+w>SC.w-2||y+h>SC.h-2)return false;
+    return !boxes.some(b=>x<b.x+b.w+4&&x+w+4>b.x&&y<b.y+b.h+3&&y+h+3>b.y);
+  };
+  SC.pts.forEach(p=>{
+    const [x,y]=S(p);
+    if(x<-40||x>SC.w+40||y<-30||y>SC.h+30)return;
+    const label=p.name.length>30?p.name.slice(0,28)+"…":p.name;
+    ctx.font="12px -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif";
+    const w=Math.max(ctx.measureText(label).width, 46), h=26;
+    const cands=[[x+15,y-18],[x-15-w,y-18],[x+15,y+2],[x-15-w,y+2],[x-w/2,y-34],[x-w/2,y+16]];
+    const spot=cands.find(([cx,cy])=>fits(cx,cy,w,h));
+    if(spot){
+      boxes.push({x:spot[0],y:spot[1],w,h});
+      ctx.textAlign="left";
+      ctx.fillStyle="rgba(15,18,22,.72)";
+      ctx.fillRect(spot[0]-4,spot[1]-2,w+8,h);
+      ctx.fillStyle="#e6edf3";ctx.fillText(label,spot[0],spot[1]+11);
+      ctx.font="10px ui-monospace,monospace";ctx.fillStyle=p.col||"#93a1ae";
+      ctx.fillText(p.t+"  "+(KIND[p.kind]||"").toUpperCase(),spot[0],spot[1]+22);
+    }
+  });
+  // punkty
+  SC.pts.forEach(p=>{
+    const [x,y]=S(p);
+    if(x<-20||x>SC.w+20||y<-20||y>SC.h+20)return;
+    ctx.beginPath();ctx.arc(x,y,11,0,7);
+    ctx.fillStyle=p.col||"#5aa9e6";ctx.fill();
+    ctx.lineWidth=2;ctx.strokeStyle="#0f1216";ctx.stroke();
+    if(SC.dayId!=="all"){
+      ctx.fillStyle="#06131d";ctx.font="700 11px ui-monospace,monospace";
+      ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.fillText(String(p.i+1),x,y+.5);
+      ctx.textBaseline="alphabetic";
+    }
+  });
+}
+function schemResize(){
+  const el=$("#schematic"),cv=$("#scanvas");if(!el||!cv)return;
+  SC.dpr=Math.min(window.devicePixelRatio||1,2);
+  SC.w=el.clientWidth;SC.h=el.clientHeight;
+  cv.width=SC.w*SC.dpr;cv.height=SC.h*SC.dpr;
+}
+function drawSchematic(pts,dayId){
+  $("#schematic").style.display="block";$("#map").style.display="none";
+  SC.dayId=dayId;
+  if(!pts.length){SC.pts=[];schemResize();schemDraw();return;}
+  schemPrepare(pts);schemResize();schemFit();SC.ready=true;
+}
+function schemZoom(f,cx,cy){
+  const x=cx??SC.w/2, y=cy??SC.h/2;
+  const ns=Math.max(SC.minsc,Math.min(SC.sc*f, SC.minsc*90));
+  const k=ns/SC.sc;
+  SC.tx=x-(x-SC.tx)*k;SC.ty=y-(y-SC.ty)*k;SC.sc=ns;schemDraw();
+}
+function schemHit(x,y){
+  let best=null,bd=22*22;
+  SC.pts.forEach(p=>{
+    const dx=p.x*SC.sc+SC.tx-x, dy=p.y*SC.sc+SC.ty-y, d=dx*dx+dy*dy;
+    if(d<bd){bd=d;best=p;}
+  });
+  return best;
+}
+(function schemEvents(){
+  const cv=$("#scanvas");if(!cv)return;
+  const ptrs=new Map();let last=null,pinch=0,moved=0;
+  cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});moved=0;
+    if(ptrs.size===1)last={x:e.offsetX,y:e.offsetY};
+    if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);}});
+  cv.addEventListener("pointermove",e=>{
+    if(!ptrs.has(e.pointerId))return;
+    ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+    if(ptrs.size===2){
+      const[a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(pinch>0){schemZoom(d/pinch,(a.x+b.x)/2,(a.y+b.y)/2);}
+      pinch=d;moved=99;return;
+    }
+    if(last){const dx=e.offsetX-last.x,dy=e.offsetY-last.y;moved+=Math.abs(dx)+Math.abs(dy);
+      SC.tx+=dx;SC.ty+=dy;last={x:e.offsetX,y:e.offsetY};schemDraw();}
+  });
+  const up=e=>{
+    if(ptrs.size===1&&moved<6){const hit=schemHit(e.offsetX,e.offsetY);if(hit)openPlace(hit.k,hit.idx);}
+    ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;if(!ptrs.size)last=null;
+  };
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",e=>{ptrs.delete(e.pointerId);pinch=0;last=null;});
+  cv.addEventListener("wheel",e=>{e.preventDefault();schemZoom(e.deltaY<0?1.18:1/1.18,e.offsetX,e.offsetY);},{passive:false});
+  cv.addEventListener("dblclick",e=>{e.preventDefault();schemZoom(1.6,e.offsetX,e.offsetY);});
+  $("#zin").addEventListener("click",()=>schemZoom(1.35));
+  $("#zout").addEventListener("click",()=>schemZoom(1/1.35));
+  $("#zfit").addEventListener("click",()=>schemFit());
+  window.addEventListener("resize",()=>{if($("#schematic").style.display==="block"&&SC.pts.length){schemResize();schemFit();}});
+})();
+function setDay(dayId){
+  const d=DAYS.find(x=>x.id===dayId);
+  if(d&&d.nomap)dayId="all";
+  $$("[data-chip]").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.chip===dayId)));
+  const hint=$("#maphint");
+  if(useSchematic) hint.textContent="Schemat offline: proporcje odległości zachowane, brak ulic.";
+  else if(dayId==="all") hint.textContent="Punkty ze wszystkich dni w mieście bazowym. Dni w innych miastach mają własne chipy.";
+  else hint.textContent="Punkty w kolejności zwiedzania. Kliknij pinezkę po szczegóły.";
+  drawMap(dayId);
+}
+initMap();
+
+/* ============ ZDARZENIA ============ */
+document.addEventListener("click",e=>{
+  const chip=e.target.closest("[data-chip]");
+  if(chip){setDay(chip.dataset.chip);return;}
+
+  const md=e.target.closest("[data-mapday]");
+  if(md){setDay(md.dataset.mapday);window.scrollTo({top:0,behavior:"smooth"});return;}
+
+  const dh=e.target.closest("[data-day]");
+  if(dh){document.getElementById(dh.dataset.day).classList.toggle("closed");return;}
+
+  const st=e.target.closest("[data-subtoggle]");
+  if(st){
+    const w=document.getElementById("s_"+st.dataset.subtoggle);
+    if(w){const closed=w.classList.toggle("closed");
+      if(closed)state["sub:"+st.dataset.subtoggle]=1;else delete state["sub:"+st.dataset.subtoggle];
+      save();}
+    return;
+  }
+
+  const tg=e.target.closest("[data-toggle]");
+  if(tg){
+    const li=document.getElementById(tg.dataset.toggle);
+    if(li){const open=li.classList.toggle("open");
+      if(open)delete state["cl:"+tg.dataset.toggle];else state["cl:"+tg.dataset.toggle]=1;
+      save();}
+    return;
+  }
+
+  const pl=e.target.closest("[data-place]");
+  if(pl){openPlace(pl.dataset.place,pl.dataset.from);return;}
+
+  const pop=e.target.closest("[data-pop]");
+  if(pop){e.preventDefault();openPlace(pop.dataset.pop,pop.dataset.from);return;}
+
+  if(e.target.id==="dclose"||e.target.id==="scrim"){closeDrawer();return;}
+
+  if(e.target.id==="toggleMap"){
+    if(typeof L==="undefined"){$("#maphint").textContent="Mapa online niedostępna (brak połączenia). Zostajemy przy schemacie.";return;}
+    useSchematic=!useSchematic;
+    $("#toggleMap").textContent=useSchematic?"Mapa online":"Schemat offline";
+    if(useSchematic){drawSchematic(dayPoints(currentDay||"all"),currentDay||"all");}
+    else{$("#schematic").style.display="none";$("#map").style.display="block";if(map){map.invalidateSize();drawMap(currentDay||"all");}}
+    return;
+  }
+  if(e.target.id==="backfab"){goBack();return;}
+  if(e.target.id==="nowfab"){jumpNow(true);return;}
+});
+document.addEventListener("change",e=>{
+  const ck=e.target.closest("[data-ck]");
+  if(!ck)return;
+  const id=ck.dataset.ck;
+  const li=document.getElementById(id);
+  if(ck.checked)state[id]=1;else delete state[id];
+  li.classList.toggle("done",ck.checked);
+    const w=document.getElementById("s_"+id);
+  /* zwijanie odhaczonych wyłączone na życzenie użytkownika */
+  void w;
+  save();prog();
+});
+
+/* drawer + powrót */
+let backTo=null;
+function openPlace(key,from){
+  const p=P[key];if(!p)return;
+  backTo=from||null;
+  $("#dwhen").textContent=p.c?`${p.c[0].toFixed(4)}, ${p.c[1].toFixed(4)}`:"";
+  $("#dtitle").textContent=p.n;
+  $("#dbody").innerHTML=`<p>${decorate(p.d)}</p>`;
+  $("#dacts").innerHTML=`<a href="${navUrl(p.c)}" target="_blank" rel="noopener">Nawiguj</a>
+    <button data-focusmap="${key}">Pokaż na mapie</button>
+    ${backTo?`<button id="dback">Wróć do planu</button>`:""}`;
+  $("#drawer").classList.add("on");$("#scrim").classList.add("on");
+  $("#backfab").classList.toggle("on",!!backTo);
+}
+function closeDrawer(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");}
+function goBack(){
+  closeDrawer();
+  if(!backTo)return;
+  const li=document.getElementById(backTo);
+  if(li){
+    const day=li.closest(".day"); if(day)day.classList.remove("closed");
+    li.classList.add("open");
+    li.scrollIntoView({behavior:"smooth",block:"center"});
+    li.style.transition="background .2s";li.style.background="rgba(90,169,230,.16)";
+    setTimeout(()=>{li.style.background="";},1200);
+  }
+  $("#backfab").classList.remove("on");backTo=null;
+}
+document.addEventListener("click",e=>{
+  if(e.target.id==="dback"){goBack();return;}
+  const fm=e.target.closest("[data-focusmap]");
+  if(fm){
+    const k=fm.dataset.focusmap;closeDrawer();
+    window.scrollTo({top:0,behavior:"smooth"});
+    if(map&&!useSchematic){map.setView(P[k].c,16);}
+    return;
+  }
+});
+
+/* teraz */
+function parseSlot(dateStr,t){
+  const m=t.match(/(\d{1,2}):(\d{2})/g);
+  if(!m)return null;
+  const mk=(hm,addDay)=>{const [h,mi]=hm.split(":").map(Number);const d=new Date(dateStr+"T00:00:00");d.setHours(h,mi,0,0);if(addDay)d.setDate(d.getDate()+1);return d;};
+  const start=mk(m[0],false);
+  let end=m[1]?mk(m[1],false):new Date(start.getTime()+20*60000);
+  if(end<start)end=new Date(end.getTime()+864e5);
+  if(/^0?[0-4]:/.test(m[0]))start.setDate(start.getDate()); // sloty nocne zostają w dacie dnia
+  return [start,end];
+}
+function jumpNow(scroll){
+  const now=new Date();let found=null;
+  DAYS.forEach(d=>d.items.forEach((it,ii)=>{
+    const r=parseSlot(d.date,it.t);if(!r)return;
+    if(now>=r[0]&&now<=r[1])found=`${d.id}_${ii}`;
+  }));
+  $$(".it.now").forEach(x=>x.classList.remove("now"));
+  if(found){
+    const li=document.getElementById(found);li.classList.add("now");
+    const day=li.closest(".day");if(day)day.classList.remove("closed");
+    if(scroll)li.scrollIntoView({behavior:"smooth",block:"center"});
+  }else if(scroll){
+    const today=DAYS.find(d=>d.date===new Date().toISOString().slice(0,10));
+    const target=today||DAYS[0];
+    document.getElementById(target.id).classList.remove("closed");
+    document.getElementById(target.id).scrollIntoView({behavior:"smooth"});
+  }
+}
+
+/* dni z przeszłości: wyszarzone nagłówki i plakietka „minęło" */
+function markPast(){
+  const t0=new Date();t0.setHours(0,0,0,0);
+  DAYS.forEach(d=>{
+    const past=new Date(d.date+"T00:00:00")<t0;
+    const el=document.getElementById(d.id);if(el)el.classList.toggle("past",past);
+    const nav=document.querySelector(`[data-nav="${d.id}"]`);if(nav)nav.classList.toggle("past",past);
+  });
+}
+
+/* start: otwarty dzisiejszy dzień, a jeśli go nie ma - najbliższy nadchodzący */
+(function start(){
+  const today=new Date().toISOString().slice(0,10);
+  const d=DAYS.find(x=>x.date===today)||DAYS.find(x=>x.date>today)||DAYS[DAYS.length-1];
+  markPast();
+  /* test zapisu: jeśli nie działa, pokazujemy ostrzeżenie zamiast po cichu gubić odhaczenia */
+  try{localStorage.setItem(KEY+".t","1");localStorage.removeItem(KEY+".t");}catch(e){storageOK=false;}
+  flagStorage();
+  document.getElementById(d.id).classList.remove("closed");
+  setDay(d.id);
+  jumpNow(false);
+  setInterval(()=>{jumpNow(false);markPast();},60000);
+  const links=$$("[data-nav]");
+  const io=new IntersectionObserver(es=>{
+    es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.dataset.nav===en.target.id));}});
+  },{rootMargin:"-45% 0px -50% 0px"});
+  $$(".day").forEach(s=>io.observe(s));
+})();
+</script>
+</body>
+</html>

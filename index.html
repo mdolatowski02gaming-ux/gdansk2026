@@ -247,6 +247,7 @@ footer{padding:22px 0 10px;font-size:12.5px;color:var(--dim);font-family:var(--m
 footer .ver{margin-top:8px;padding-top:8px;border-top:1px solid var(--rule);font-size:11.5px;letter-spacing:.06em}
 footer .ver b{color:var(--tile);font-weight:600}
 
+
 /* ===== Motyw: Gdańsk zimową nocą =====
    Koncepcja: granat nocy nad Motławą, bursztyn latarni i jarmarku, cegła gotyku, szron.
    Tło: płatki śniegu i iskry bursztynu na granacie, nad nagłówkiem sylwetka szczytów kamienic i Żurawia. */
@@ -308,6 +309,7 @@ footer{color:var(--dim)}
   h1{animation:rise .7s ease-out both}
   @keyframes rise{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
 }
+
 </style>
 </head>
 <body>
@@ -318,9 +320,9 @@ footer{color:var(--dim)}
     <h1>Gdańsk w jeden dzień</h1>
     <div class="facts">
             <span><b>Sobota 19 grudnia 2026</b></span>
-      <span>Dwie osoby i Hiro</span>
+      <span>Dwie osoby</span>
+      <span>Przyjazd 11:30 &middot; odjazd 19:22</span>
       <span>Zachód słońca 15:22</span>
-      <span>Powrót do Poznania przed 23:00</span>
     </div>
     <p id="storewarn" style="display:none;margin:10px 0 0;padding:9px 11px;border:1px solid var(--ochre);border-radius:9px;font-size:13px;color:var(--ochre)">
       Ta przeglądarka nie zapisuje odhaczeń (plik otwarty lokalnie albo tryb prywatny). Plan działa normalnie, ale zaznaczenia znikną po zamknięciu karty.
@@ -328,7 +330,7 @@ footer{color:var(--dim)}
     <details class="sos">
       <summary>Awaryjne</summary>
       <div class="sosbody">
-                <div><span class="k">Powrót</span> IC z Gdańska Głównego ok. 20:00, godzina do potwierdzenia w nowym rozkładzie. <a href="https://www.google.com/maps/dir/?api=1&destination=54.3557,18.6440" target="_blank" rel="noopener">Nawiguj na dworzec</a></div>
+                <div><span class="k">Powrót</span> IC z Gdańska Głównego o 19:22. Na peronie bądźcie o 19:10. <a href="https://www.google.com/maps/dir/?api=1&destination=54.3557,18.6440" target="_blank" rel="noopener">Nawiguj na dworzec</a></div>
         <div><span class="k">Infolinia PKP Intercity</span> 703 200 200</div>
         <div><span class="k">ECS, recepcja</span> 58 772 40 00</div>
         <div><span class="k">Numer alarmowy</span> 112</div>
@@ -357,32 +359,32 @@ footer{color:var(--dim)}
       <summary>Legenda</summary>
       <div class="legbody">
         <p class="legh">Rodzaj punktu (labelka przy godzinie, kolor kropki i pinezki)</p>
-        <div class="legrow"><span class="sw" style="background:#5aa9e6"></span><span><span class="lab see">Zwiedzanie</span> muzea, zabytki, punkty widokowe, jarmark.</span></div>
+        <div class="legrow"><span class="sw" style="background:#5aa9e6"></span><span><span class="lab see">Zwiedzanie</span> muzea, zabytki, punkty widokowe, wydarzenia.</span></div>
         <div class="legrow"><span class="sw" style="background:#dfae55"></span><span><span class="lab food">Jedzenie</span> śniadania, obiady, kolacje i drinki.</span></div>
         <div class="legrow"><span class="sw" style="background:#79c99a"></span><span><span class="lab walk">Spacer</span> przejścia pieszo i spacery po dzielnicach.</span></div>
-        <div class="legrow"><span class="sw" style="background:#a48ee0"></span><span><span class="lab metro">Transport</span> pociąg, SKM, tramwaj.</span></div>
-        <div class="legrow"><span class="sw" style="background:#93a1ae"></span><span><span class="lab info">Logistyka</span> zbiórka, zachód słońca, przyjazd.</span></div>
+        <div class="legrow"><span class="sw" style="background:#a48ee0"></span><span><span class="lab metro">Transport</span> metro, tramwaj, pociąg, samolot, taxi.</span></div>
+        <div class="legrow"><span class="sw" style="background:#93a1ae"></span><span><span class="lab info">Logistyka</span> zbiórka, pakowanie, kolejka przed wejściem, zachód słońca.</span></div>
 
         <p class="legh">Etykieta przy przejeździe</p>
-        <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab must">Obowiązkowy</span> bez tego przejazdu dzień się sypie.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab must">Obowiązkowy</span> bez tego przejazdu dzień się sypie: za daleko albo za późno.</span></div>
         <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab rec">Zalecany</span> da się pieszo, ale kosztem sił przed wieczorem.</span></div>
-        <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab opt">Do zastąpienia spacerem</span> spokojnie pieszo, transport tylko przy zmęczeniu.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab opt">Do zastąpienia spacerem</span> spokojnie pieszo, transport tylko przy zmęczeniu albo pogodzie.</span></div>
 
         <p class="legh">Bilety do atrakcji (labelki wypełnione)</p>
         <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab free">Bezpłatne</span> wchodzimy z ulicy albo w darmowym oknie. Nic nie płacimy.</span></div>
         <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab paid">Opłacone</span> bilet już kupiony i zarezerwowany, kwota podana dla porządku.</span></div>
         <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab due">Do zapłaty</span> kupujemy na miejscu albo online, kwota przy labelce. Suma dnia jest w nagłówku dnia.</span></div>
-        <div class="legrow"><span class="sw" style="background:transparent"></span><span>Labelki dotyczą tylko atrakcji. Pociągi, SKM i jedzenie są w sekcji Transport i budżet.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span>Labelki dotyczą tylko atrakcji. Transport i jedzenie rozliczamy w sekcjach Transport i Budżet.</span></div>
 
         <p class="legh">Labelki w rozwinięciach i opisach miejsc</p>
         <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab note">Wentyl</span><span class="lab note">Adnotacja</span> co odpuścić, gdy brakuje sił lub czasu.</span></div>
         <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab warn">Uwaga</span> godziny zamknięcia, msze, kieszonkowcy, ryzyko nietrafienia.</span></div>
-        <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab ok">Zweryfikowane</span> fakt sprawdzony w oficjalnym źródle w listopadzie 2026.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab ok">Zweryfikowane</span> fakt sprawdzony w oficjalnym źródle przed wyjazdem.</span></div>
         <div class="legrow"><span class="sw" style="background:transparent"></span><span><span class="lab note">Wskazówka</span> praktyczna rada: co zamówić, którędy wejść, kiedy przyjść.</span></div>
 
         <p class="legh">Mapa i schemat</p>
         <div class="legrow"><span class="sw" style="background:transparent"></span><span>Pinezki mają kolor rodzaju punktu, a numer w środku to kolejność w danym dniu. Przerywana linia łączy je po kolei. Dotknięcie punktu otwiera opis miejsca.</span></div>
-        <div class="legrow"><span class="sw" style="background:transparent"></span><span>W widoku „Wszystko" numery znikają, bo punkty pochodzą z różnych dni.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span>W widoku „Wszystko" numery znikają, bo punkty pochodzą z różnych dni. Dni przelotowe nie mają mapy.</span></div>
 
         <p class="legh">Miejsca w ramach spaceru lub zwiedzania</p>
         <div class="legrow"><span class="sw" style="background:transparent"></span><span>Miejsca wiszą na własnej, kropkowanej osi wciętej głębiej niż oś dnia i są widoczne od razu, bez rozwijania punktu. Każde ma jednozdaniowy opis i przycisk Nawiguj.</span></div>
@@ -391,7 +393,7 @@ footer{color:var(--dim)}
 
         <p class="legh">Reszta interfejsu</p>
         <div class="legrow"><span class="sw" style="background:transparent"></span><span>Kwadrat po lewej odhacza punkt (zapisuje się w telefonie), a odhaczone tytuły są przekreślone. Licznik przy dniu pokazuje postęp.</span></div>
-        <div class="legrow"><span class="sw" style="background:transparent"></span><span>Odhaczenie punktu nie zwija go, więc opisy zostają pod ręką przez cały dzień.</span></div>
+        <div class="legrow"><span class="sw" style="background:transparent"></span><span><span id="legzwij">Odhaczenie punktu zwija jego szczegóły i listę miejsc, żeby plan sam się skracał w trakcie dnia. Odznaczenie przywraca je z powrotem.</span></span></div>
         <div class="legrow"><span class="sw" style="background:transparent"></span><span>Podświetlony punkt z plakietką „teraz" to bieżąca godzina. Przycisk „Teraz" w prawym dolnym rogu skacze do niego.</span></div>
         <div class="legrow"><span class="sw" style="background:transparent"></span><span>Dni, które już minęły, mają wyszarzony nagłówek i plakietkę <span class="lab" style="color:var(--dim);display:inline-block">minęło</span> - po otwarciu wracają do pełnej czytelności.</span></div>
       </div>
@@ -407,7 +409,7 @@ footer{color:var(--dim)}
 
 <div class="wrap"><footer>
   <div>Lista punktów do wyboru na miejscu. Stałe są tylko pociągi i zachód słońca.</div>
-  <div class="ver">wersja <b id="ver">1.4</b> &middot; 9 listopada 2026</div>
+  <div class="ver">wersja <b id="ver">1.6</b> &middot; 2 grudnia 2026</div>
 </footer></div>
 
 <div class="scrim" id="scrim"></div>
@@ -462,31 +464,31 @@ const P = {
 
   dluga:{n:"Ulica Długa",c:[54.3490,18.6515],d:"<p>Główna ulica Głównego Miasta i odcinek Drogi Królewskiej. Wąskie, wysokie kamienice z przedprożami należały do kupieckich rodów, które bogaciły się na handlu zbożem płynącym Wisłą do Bałtyku. W 1945 roku zabudowa Głównego Miasta została zniszczona w większości. To, co widzicie, to powojenna odbudowa według dawnych rycin i zdjęć, jedna z najstaranniejszych w Europie.</p><p class=\"note\">Na Długiej są Cafe Ferber i kilka kawiarni na ogrzanie się po drodze.</p>"},
 
-  ratusz:{n:"Ratusz Głównego Miasta",c:[54.3487,18.6533],d:"<p>Gotycko-renesansowy ratusz z XIV wieku, siedziba władz najbogatszego miasta Rzeczypospolitej. Na iglicy wieży stoi złoty posąg króla Zygmunta Augusta z XVI wieku. W środku jest Wielka Sala Rady, zwana Czerwoną, z sufitem Izaaka van den Blocke, na którym Gdańsk przedstawiono jako miasto pod opieką Boga, łączące handel Wisły z morzem. Budynek prawie zniknął w 1945 roku i został odbudowany.</p><p>Dziś to oddział Muzeum Gdańska. Bilet normalny kosztuje ok. 26 zł, zwiedzanie zajmuje ok. 75 minut.</p><p class=\"ok\">Regulamin Muzeum Gdańska wpuszcza zwierzęta w zamkniętych transporterach. Hiro w torbie wejdzie z wami.</p><p class=\"warn\">Wieża widokowa była w maju 2026 zamknięta na remont. Sobotnich godzin w grudniu nie potwierdziłem.</p>"},
+  ratusz:{n:"Ratusz Głównego Miasta",c:[54.3487,18.6533],d:"<p>Gotycko-renesansowy ratusz z XIV wieku, siedziba władz najbogatszego miasta Rzeczypospolitej. Na iglicy wieży stoi złoty posąg króla Zygmunta Augusta z XVI wieku. W środku jest Wielka Sala Rady, zwana Czerwoną, z sufitem Izaaka van den Blocke, na którym Gdańsk przedstawiono jako miasto pod opieką Boga, łączące handel Wisły z morzem. Budynek prawie zniknął w 1945 roku i został odbudowany.</p><p>Dziś to oddział Muzeum Gdańska. Bilet normalny kosztuje ok. 26 zł, zwiedzanie zajmuje ok. 75 minut.</p><p class=\"warn\">Wieża widokowa była w maju 2026 zamknięta na remont. Sobotnich godzin w grudniu nie potwierdziłem.</p>"},
 
   neptun:{n:"Fontanna Neptuna",c:[54.3485,18.6537],d:"<p>Symbol Gdańska i jego związków z morzem. Projekt przypisuje się Abrahamowi van den Blocke, brązowy posąg odlano w 1615 roku, a fontanna popłynęła w 1633. Przed wojną posąg zdjęto i ukryto, na Długi Targ wrócił w 1954 roku. Gdańska legenda mówi, że to Neptun, zdenerwowany wrzucanymi monetami, uderzył trójzębem w wodę i tak powstała złota nalewka Goldwasser.</p>"},
 
-  artus:{n:"Dwór Artusa",c:[54.3484,18.6541],d:"<p>Dom spotkań bractw kupieckich, a od XVIII wieku giełda. Nazwa nawiązuje do legendy o królu Arturze i rycerzach Okrągłego Stołu. W wielkiej sali z gotyckim sklepieniem stoi renesansowy piec kaflowy z 1546 roku, wysoki na 10,64 m. Tu kupcy ubijali interesy, ucztowali i podejmowali królów.</p><p>Oddział Muzeum Gdańska, zwiedzanie ok. 1 godziny. Ceny i sobotnich godzin nie potwierdziłem.</p><p class=\"ok\">Regulamin Muzeum Gdańska wpuszcza zwierzęta w zamkniętych transporterach. Hiro w torbie wejdzie z wami.</p>"},
+  artus:{n:"Dwór Artusa",c:[54.3484,18.6541],d:"<p>Dom spotkań bractw kupieckich, a od XVIII wieku giełda. Nazwa nawiązuje do legendy o królu Arturze i rycerzach Okrągłego Stołu. W wielkiej sali z gotyckim sklepieniem stoi renesansowy piec kaflowy z 1546 roku, wysoki na 10,64 m. Tu kupcy ubijali interesy, ucztowali i podejmowali królów.</p><p>Oddział Muzeum Gdańska, zwiedzanie ok. 1 godziny. Ceny i sobotnich godzin nie potwierdziłem.</p>"},
 
   zielona_brama:{n:"Zielona Brama",c:[54.3480,18.6561],d:"<p>Koniec Drogi Królewskiej i wyjście nad Motławę. Budowla z lat 1564–1568 w stylu niderlandzkiego renesansu miała być rezydencją królów odwiedzających miasto, choć żaden władca dłużej w niej nie mieszkał. Przez jej przejazdy widać Wyspę Spichrzów i most nad rzeką.</p>"},
 
   pobrzeze:{n:"Długie Pobrzeże",c:[54.3498,18.6568],d:"<p>Bulwar wzdłuż Motławy, dawne nabrzeże portu rzecznego. Tu przybijały statki ze zbożem, drewnem i towarami z całej Europy, a przez bramy wodne wnoszono ładunki do kamienic. Po zmroku to najlepiej oświetlony fragment miasta, z widokiem na Wyspę Spichrzów i Ołowiankę.</p><p class=\"note\">Przy wietrze od morza robi się tu zimno. Zostawcie spacer nad rzeką na koniec, przed jarmarkiem.</p>"},
 
-  zuraw:{n:"Żuraw",c:[54.3509,18.6574],d:"<p>Średniowieczny dźwig portowy z połowy XV wieku, symbol dawnej potęgi gdańskiego portu. W środku pracowały wielkie koła deptakowe, w których chodzili ludzie, by unieść ładunek kilku ton albo wstawić maszt na statek. Był jednocześnie bramą wodną i elementem fortyfikacji. Należy do Narodowego Muzeum Morskiego.</p><p class=\"ok\">W grudniu 2026 czynny od czwartku do niedzieli, 9:00–17:00, ostatnie wejście godzinę przed zamknięciem.</p><p class=\"warn\">Cenę ok. 20 zł podaje przewodnik, nie strona muzeum. Wejście z psem do sprawdzenia przy kasie.</p>"},
+  zuraw:{n:"Żuraw",c:[54.3509,18.6574],d:"<p>Średniowieczny dźwig portowy z połowy XV wieku, symbol dawnej potęgi gdańskiego portu. W środku pracowały wielkie koła deptakowe, w których chodzili ludzie, by unieść ładunek kilku ton albo wstawić maszt na statek. Był jednocześnie bramą wodną i elementem fortyfikacji. Należy do Narodowego Muzeum Morskiego.</p><p class=\"ok\">W grudniu 2026 czynny od czwartku do niedzieli, 9:00–17:00, ostatnie wejście godzinę przed zamknięciem.</p><p class=\"warn\">Cenę ok. 20 zł podaje przewodnik, nie strona muzeum.</p>"},
 
   mariacka:{n:"Ulica Mariacka",c:[54.3496,18.6553],d:"<p>Najbardziej malownicza uliczka Gdańska, od Bramy Mariackiej nad Motławą do Bazyliki. Kamienice mają przedproża, czyli tarasy przed wejściem z kamiennymi balustradami, a z rynien wystają rzygacze w kształcie smoków i ryb. Dziś to ulica pracowni i sklepów z bursztynem, nazywanym w Gdańsku złotem Bałtyku.</p><p class=\"note\">Na Mariackiej są Drukarnia i Cafe Kamienica, dobre na kawę po zmroku.</p>"},
 
-  bazylika:{n:"Bazylika Mariacka",c:[54.3499,18.6531],d:"<p>Jeden z największych ceglanych kościołów świata, budowany w latach 1343–1502. W środku stoi zegar astronomiczny Hansa Düringera z lat 60. XV wieku, który pokazuje fazy Księżyca, znaki zodiaku i kalendarz świętych. Wisi tu kopia Sądu Ostatecznego Memlinga, oryginał jest w Muzeum Narodowym. Ceglana wieża ma ok. 82 m i ponad 400 stopni.</p><p class=\"ok\">Wieża w grudniu: wtorek–sobota 10:10–17:30, niedziela 13:10–17:30. Zwierząt na wieżę wprowadzać nie wolno.</p><p class=\"warn\">Ceny wieży i opłaty za wejście do kościoła nie potwierdziłem.</p>"},
+  bazylika:{n:"Bazylika Mariacka",c:[54.3499,18.6531],d:"<p>Jeden z największych ceglanych kościołów świata, budowany w latach 1343–1502. W środku stoi zegar astronomiczny Hansa Düringera z lat 60. XV wieku, który pokazuje fazy Księżyca, znaki zodiaku i kalendarz świętych. Wisi tu kopia Sądu Ostatecznego Memlinga, oryginał jest w Muzeum Narodowym. Ceglana wieża ma ok. 82 m i ponad 400 stopni.</p><p class=\"warn\">Godzin wieży w grudniu nie potwierdziłem. Starsze przewodniki podają, że wieża jest czynna do 30 listopada. Sprawdźcie przy wejściu do kościoła.</p><p class=\"warn\">Ceny wieży i opłaty za wejście do kościoła nie potwierdziłem.</p>"},
 
   spichrze:{n:"Wyspa Spichrzów",c:[54.3478,18.6582],d:"<p>Wyspa między Motławą a Nową Motławą, przez stulecia magazyn Gdańska. Stały tu setki spichlerzy na zboże, sól i towary kolonialne, a według miejskich przekazów na noc wyspę zamykano i puszczano po niej psy stróżujące. W 1945 roku zabudowa spłonęła, a dziś w miejscu spichrzy stoją hotele i nowe kamienice.</p><p class=\"note\">Z mostu przy Zielonej Bramie i z bulwaru na wyspie jest najlepszy widok na podświetlone Długie Pobrzeże.</p>"},
 
-  ecs:{n:"Europejskie Centrum Solidarności",c:[54.3612,18.6489],d:"<p>Muzeum i centrum kultury otwarte w 2014 roku obok Stoczni Gdańskiej, gdzie w sierpniu 1980 roku zaczął się strajk, który doprowadził do powstania Solidarności. Budynek przypomina burty statków ze zardzewiałej stali. Na parterze jest bezpłatny ogród zimowy z drzewami, a na dachu taras z widokiem na stocznię. Przed wejściem stoją Brama nr 2 Stoczni i Pomnik Poległych Stoczniowców z 1980 roku.</p><p class=\"ok\">Sobota w grudniu: budynek 10:00–19:00, wystawa stała 10:00–18:00, taras 10:00–20:00 przy dobrej pogodzie.</p><p class=\"note\">Najlepsze ciepłe miejsce bez biletu. Bilet na wystawę ok. 25 zł wg przewodnika.</p><p class=\"warn\">Zasad dla psów nie znalazłem. Zadzwońcie: 58 772 40 00.</p>"},
+  ecs:{n:"Europejskie Centrum Solidarności",c:[54.3612,18.6489],d:"<p>Muzeum i centrum kultury otwarte w 2014 roku obok Stoczni Gdańskiej, gdzie w sierpniu 1980 roku zaczął się strajk, który doprowadził do powstania Solidarności. Budynek przypomina burty statków ze zardzewiałej stali. Na parterze jest bezpłatny ogród zimowy z drzewami, a na dachu taras z widokiem na stocznię. Przed wejściem stoją Brama nr 2 Stoczni i Pomnik Poległych Stoczniowców z 1980 roku.</p><p class=\"ok\">Sobota w grudniu: budynek 10:00–19:00, wystawa stała 10:00–18:00, taras 10:00–20:00 przy dobrej pogodzie.</p><p class=\"note\">Najlepsze ciepłe miejsce bez biletu. Bilet na wystawę ok. 25 zł wg przewodnika.</p>"},
 
-  m2ws:{n:"Muzeum II Wojny Światowej",c:[54.3562,18.6603],d:"<p>Muzeum otwarte w 2017 roku, kilkaset metrów od miejsca, gdzie 1 września 1939 roku zaczęła się obrona Poczty Polskiej. Wystawa główna leży kilkanaście metrów pod ziemią i opowiada wojnę z perspektywy cywilów, nie tylko armii. Pochylona wieża budynku jest widoczna z Motławy.</p><p class=\"ok\">Sobota: 10:00–18:00, ostatnie wejście 17:00. Bilet 29 zł, ulgowy 22 zł. Pula biletów online na daną godzinę jest ograniczona.</p><p class=\"warn\">Zwierząt wprowadzać nie wolno, także w transporterze. Na zwiedzanie trzeba ok. 3 godzin, więc przy jednym dniu to wybór zamiast reszty popołudnia.</p>"},
+  m2ws:{n:"Muzeum II Wojny Światowej",c:[54.3562,18.6603],d:"<p>Muzeum otwarte w 2017 roku, kilkaset metrów od miejsca, gdzie 1 września 1939 roku zaczęła się obrona Poczty Polskiej. Wystawa główna leży kilkanaście metrów pod ziemią i opowiada wojnę z perspektywy cywilów, nie tylko armii. Pochylona wieża budynku jest widoczna z Motławy.</p><p class=\"ok\">Sobota: 10:00–18:00, ostatnie wejście 17:00. Bilet 29 zł, ulgowy 22 zł. Pula biletów online na daną godzinę jest ograniczona.</p><p class=\"note\">Na zwiedzanie trzeba ok. 3 godzin. Przy przyjeździe o 11:30 wejdźcie najpóźniej ok. 14:30. To najmocniejsze muzeum w mieście, ale zjada całe popołudnie.</p>"},
 
-  bursztyn:{n:"Muzeum Bursztynu (Wielki Młyn)",c:[54.3526,18.6512],d:"<p>Oddział Muzeum Gdańska w Wielkim Młynie, krzyżackiej budowli z XIV wieku, która była jednym z największych młynów średniowiecznej Europy. Wystawa opowiada historię bałtyckiego bursztynu, od inkluzji z owadami sprzed milionów lat po bursztynowe szachy z końca XVII wieku. Zwiedzanie zajmuje ok. 2 godzin.</p><p>Bilet normalny ok. 37 zł wg przewodnika opartego na stronie muzeum.</p><p class=\"ok\">Zwierzęta w zamkniętym transporterze wejdą, jak w całym Muzeum Gdańska.</p><p class=\"warn\">Sobotnich godzin w grudniu nie potwierdziłem.</p>"},
+  bursztyn:{n:"Muzeum Bursztynu (Wielki Młyn)",c:[54.3526,18.6512],d:"<p>Oddział Muzeum Gdańska w Wielkim Młynie, krzyżackiej budowli z XIV wieku, która była jednym z największych młynów średniowiecznej Europy. Wystawa opowiada historię bałtyckiego bursztynu, od inkluzji z owadami sprzed milionów lat po bursztynowe szachy z końca XVII wieku. Zwiedzanie zajmuje ok. 2 godzin.</p><p>Bilet normalny ok. 37 zł wg przewodnika opartego na stronie muzeum.</p><p class=\"warn\">Sobotnich godzin w grudniu nie potwierdziłem.</p>"},
 
-  narodowe:{n:"Muzeum Narodowe, Sąd Ostateczny",c:[54.3443,18.6577],d:"<p>Oddział Sztuki Dawnej w dawnym klasztorze franciszkanów. Najcenniejszy obraz Gdańska to tryptyk Sąd Ostateczny Hansa Memlinga. W 1473 roku gdański kaper Paul Beneke przechwycił statek, który wiózł obraz do Florencji. Później Napoleon zabrał go do Luwru, a po II wojnie Sowieci do Ermitażu. Do Gdańska wrócił w 1956 roku.</p><p>Wg przewodnika: wtorek–niedziela 10:00–17:00, bilet ok. 20 zł. Ok. 1,3 km na południe od Długiego Targu.</p><p class=\"warn\">Godzin i ceny nie potwierdziłem na stronie muzeum. Z psem raczej nie.</p>"},
+  narodowe:{n:"Muzeum Narodowe, Sąd Ostateczny",c:[54.3443,18.6577],d:"<p>Oddział Sztuki Dawnej w dawnym klasztorze franciszkanów. Najcenniejszy obraz Gdańska to tryptyk Sąd Ostateczny Hansa Memlinga. W 1473 roku gdański kaper Paul Beneke przechwycił statek, który wiózł obraz do Florencji. Później Napoleon zabrał go do Luwru, a po II wojnie Sowieci do Ermitażu. Do Gdańska wrócił w 1956 roku.</p><p>Wg przewodnika: wtorek–niedziela 10:00–17:00, bilet ok. 20 zł. Ok. 1,3 km na południe od Długiego Targu.</p><p class=\"warn\">Godzin i ceny nie potwierdziłem na stronie muzeum.</p>"},
 
   targ_weglowy:{n:"Targ Węglowy, jarmark",c:[54.3510,18.6495],d:"<p>Dawny plac przed murami miasta, gdzie handlowano węglem i drewnem. Dziś główna strefa Jarmarku Bożonarodzeniowego, który w 2025 roku wygrał konkurs Best Christmas Markets in Europe. Tradycja przedświątecznego handlu w Gdańsku sięga XVII wieku.</p><p class=\"ok\">Jarmark trwa od 20 listopada do 23 grudnia 2026. W sobotę 12:00–21:00, wstęp wolny.</p><p class=\"warn\">W sobotę po 15:00 jest bardzo tłoczno, bo jarmark ma jedno główne centrum.</p>"},
 
@@ -494,9 +496,9 @@ const P = {
 
   plac_polaka:{n:"Zakątek Teatralny",c:[54.3476,18.6508],d:"<p>Nowa strefa jarmarku na placu Tadeusza Polaka, obok Teatru Szekspirowskiego, z niewielkim foodcourtem. Teatr nawiązuje do szkoły fechtunku, w której w XVII wieku występowali angielscy aktorzy wędrowni.</p>"},
 
-  ogarna:{n:"Ogarna i Garbary",c:[54.3480,18.6520],d:"<p>Domki z rzemiosłem i jedzeniem na fragmencie Ogarnej i Garbar, nowość 2026. Zamykają pierścień jarmarku i są spokojniejsze niż Targ Węglowy.</p><p class=\"note\">Z Hiro to najlepsza część jarmarku.</p>"},
+  ogarna:{n:"Ogarna i Garbary",c:[54.3480,18.6520],d:"<p>Domki z rzemiosłem i jedzeniem na fragmencie Ogarnej i Garbar, nowość 2026. Zamykają pierścień jarmarku i są spokojniejsze niż Targ Węglowy.</p><p class=\"note\">Najspokojniejsza część jarmarku, dobra na początek.</p>"},
 
-  ferber:{n:"Cafe Ferber",c:[54.3492,18.6508],d:"<p>Kawiarnia i bistro na Długiej 77, z dużymi oknami na deptak. Śniadania serwują najdłużej w okolicy, więc zdążycie po przyjeździe.</p><p>Wg przewodnika kulinarnego: codziennie 9:00–24:00, brunch do 15:00.</p><p class=\"warn\">Godziny z przewodnika, nie ze strony lokalu. Zapytajcie o psa przy rezerwacji.</p>"},
+  ferber:{n:"Cafe Ferber",c:[54.3492,18.6508],d:"<p>Kawiarnia i bistro na Długiej 77, z dużymi oknami na deptak. Śniadania serwują najdłużej w okolicy, więc zdążycie po przyjeździe.</p><p>Wg przewodnika kulinarnego: codziennie 9:00–24:00, brunch do 15:00.</p><p class=\"warn\">Godziny z przewodnika, nie ze strony lokalu.</p>"},
 
   pikawa:{n:"Pikawa Bistro",c:[54.3500,18.6512],d:"<p>Bistro na Piwnej 16, przy Bazylice Mariackiej. Polski talerz śniadaniowy, jajka po benedyktyńsku i gorąca czekolada.</p><p>Wg przewodnika kulinarnego: 9:00–22:00, brunch do 14:00. W weekend pełno od 11:00.</p><p class=\"warn\">Godziny z przewodnika, nie ze strony lokalu.</p>"},
 
@@ -508,81 +510,112 @@ const P = {
 
   monte_cassino:{n:"Monte Cassino i Krzywy Domek",c:[54.4442,18.5657],d:"<p>Deptak Sopotu, zwany Monciakiem, prowadzi od stacji do mola. W XIX wieku Sopot był modnym uzdrowiskiem, do którego zjeżdżali gdańszczanie i goście z Berlina. Krzywy Domek z 2004 roku, inspirowany rysunkami bajkowymi, stał się jednym z najczęściej fotografowanych budynków w Polsce.</p><p class=\"note\">Na deptaku są Pinokio i Browar Miejski, jeśli jecie w Sopocie.</p>"},
 
-  sopot_molo:{n:"Molo w Sopocie",c:[54.4467,18.5712],d:"<p>Najdłuższe drewniane molo w Europie, ma ponad 500 metrów. Pierwszy pomost powstał tu w 1827 roku z inicjatywy Jana Jerzego Haffnera, założyciela uzdrowiska. Z końca mola widać Gdynię, Hel i zatokę, a zimą morze bywa zupełnie szare i puste.</p><p class=\"ok\">Poza sezonem wejście jest bezpłatne. W 2025 roku płatny sezon trwał od 11 kwietnia do 30 września. W zeszłym sezonie zimowym działało tu lodowisko od 6 grudnia.</p><p class=\"warn\">Przy silnym wietrze molo bywa zamykane. Zasady dla psów na molo sprawdźcie przy wejściu.</p>"},
+  sopot_molo:{n:"Molo w Sopocie",c:[54.4467,18.5712],d:"<p>Najdłuższe drewniane molo w Europie, ma ponad 500 metrów. Pierwszy pomost powstał tu w 1827 roku z inicjatywy Jana Jerzego Haffnera, założyciela uzdrowiska. Z końca mola widać Gdynię, Hel i zatokę, a zimą morze bywa zupełnie szare i puste.</p><p class=\"ok\">Poza sezonem wejście jest bezpłatne. W 2025 roku płatny sezon trwał od 11 kwietnia do 30 września. W zeszłym sezonie zimowym działało tu lodowisko od 6 grudnia.</p><p class=\"warn\">Przy silnym wietrze molo bywa zamykane.</p>"},
 
   pinokio:{n:"Pinokio, Sopot",c:[54.4448,18.5667],d:"<p>Restauracja z kuchnią polską i włoską przy Monte Cassino 45. Pizza, makarony, dania mięsne i rybne.</p><p class=\"warn\">Otwarcie od 11:00 wg serwisu z restauracjami, nie ze strony lokalu.</p>"},
 
   brzezno_molo:{n:"Molo w Brzeźnie",c:[54.4106,18.6294],d:"<p>Gdańskie molo w Brzeźnie, dawnym kąpielisku gdańszczan, które Niemcy nazywali Brösen. Pierwszy pomost powstał tu w XIX wieku, dziś molo ma 136 metrów i przeszło niedawno remont. Przy dobrej widoczności widać Sopot, Gdynię i Hel. Brzeźno opisywał Günter Grass w Blaszanym bębenku.</p><p class=\"warn\">Przy silnym wietrze molo bywa zamykane. Tramwaj sprawdźcie w Jakdojade, przystanek końcowy Brzeźno Dom Zdrojowy.</p>"},
 
-  park_brzezno:{n:"Park Brzeźnieński",c:[54.4093,18.6340],d:"<p>Nadmorski park od starego Domu Zdrojowego w stronę falochronu Zachodniego. W piasku leżą na wpół zakopane niemieckie fortyfikacje artyleryjskie z końca XIX wieku, a dalej widać terminal portu. Krótka pętla z wyjściem prosto na plażę.</p><p class=\"note\">Spacer plażą do Jelitkowa ma 4 km w jedną stronę. Dla małego psa za długi.</p>"},
+  park_brzezno:{n:"Park Brzeźnieński",c:[54.4093,18.6340],d:"<p>Nadmorski park od starego Domu Zdrojowego w stronę falochronu Zachodniego. W piasku leżą na wpół zakopane niemieckie fortyfikacje artyleryjskie z końca XIX wieku, a dalej widać terminal portu. Krótka pętla z wyjściem prosto na plażę.</p><p class=\"note\">Spacer plażą do Jelitkowa ma 4 km w jedną stronę, ok. 50 minut. Przy dobrej pogodzie da się go zrobić przed zachodem i wrócić tramwajem.</p>"},
+  gradowa:{n:"Góra Gradowa i Hevelianum",c:[54.3537,18.6405],d:"<p>Wzgórze nad dworcem, z którego widać całe Główne Miasto, Bazylikę Mariacką i dźwigi stoczni. Od XVII wieku było częścią fortyfikacji Gdańska. W 1807 roku Prusacy bronili go przed wojskami Napoleona, a obecny fort powstał w latach 1867–1874. Dziś w ceglanych kazamatach działa Hevelianum, centrum nauki nazwane na cześć Jana Heweliusza, gdańskiego astronoma i piwowara z XVII wieku, który z dachów swoich kamienic katalogował gwiazdy i mapował Księżyc.</p><p class=\"ok\">Hevelianum w soboty 10:00–18:00. Wzgórze i punkt widokowy są dostępne bez biletu.</p><p class=\"warn\">Bilet na wystawy ok. 30 zł wg serwisu muzealnego, nie ze strony Hevelianum.</p><p class=\"note\">Z dworca ok. 10 minut pieszo pod górę. Najlepsza pora to zachód słońca, ok. 15:00–15:30, gdy Główne Miasto stoi w ostatnim świetle.</p>"},
+
+  ambersky:{n:"Koło widokowe AmberSky",c:[54.3528,18.6592],d:"<p>Koło widokowe na Ołowiance, tuż obok Żurawia po drugiej stronie Motławy. Nowa konstrukcja ruszyła w maju 2026 roku w miejscu starego koła z 2018 roku. Ma ok. 53 m wysokości, jest najwyższym kołem w Polsce i jest obrócone w stronę Śródmieścia. Z góry widać Motławę, Długie Pobrzeże, Bazylikę Mariacką i port.</p><p class=\"ok\">Nowe koło działa od maja 2026, potwierdza to serwis miasta.</p><p class=\"warn\">Godzin w grudniu i ceny nie potwierdziłem na stronie koła. Serwisy turystyczne podają ok. 42 zł i otwarcie do późnego wieczoru.</p><p class=\"note\">Najlepiej po zmroku, gdy świeci Główne Miasto i jarmark. Przejazd trwa ok. 15 minut.</p>"},
+
+  teatr_wybrzeze:{n:"Teatr Wybrzeże, taras nad jarmarkiem",c:[54.3505,18.6472],d:"<p>Budynek Dużej Sceny z 1967 roku stoi przy Targu Węglowym, w miejscu dawnej zbrojowni miejskiej. W grudniu teatr prowadzi zwiedzanie zakończone wyjściem na taras widokowy, skąd widać cały jarmark z góry.</p><p class=\"warn\">Zwiedzanie odbywa się tylko w wybrane dni. Terminu na sobotę 19 grudnia nie znalazłem. Sprawdźcie na bilety.teatrwybrzeze.pl, bilety od ok. 30 zł.</p>"},
+
+  mandu:{n:"Pierogarnia Mandu",c:[54.3546,18.6463],d:"<p>Pierogarnia przy Elżbietańskiej, kilka minut od dworca. Szybki, ciepły obiad zaraz po przyjeździe albo przed powrotem.</p><p class=\"warn\">Lokalizacja przybliżona do odcinka ulicy. Godzin nie potwierdziłem. W weekend bywa kolejka.</p>"},
+
 
 };
 
 const DAYS = [
     {
     id:"d1", date:"2026-12-19", n:"Sob 19", t:"Gdańsk w jeden dzień",
-    sub:"Pociąg ok. 10:30, dwie godziny dnia na morze albo muzeum, po zmroku Trakt Królewski i jarmark, powrót do Poznania przed 23:00.",
-    budget:"ok. 290–380 zł/os",
+    sub:"Segmenty do wyboru na miejscu. Godzina w nagłówku to pora, w której dany segment wygląda najlepiej. Stałe są tylko pociągi: przyjazd 11:30, odjazd 19:22.",
+    budget:"ok. 300–420 zł/os",
     items:[
-      {t:"09:30-10:10", k:"info", ti:"Marcin w Poznaniu, wyjście na dworzec",
-       b:["Marcin jest u ciebie najpóźniej o 10:00. Przed wyjściem krótki spacer z Hiro, 10–15 minut.",
-          "ADNOTACJA: Spakuj transporter albo torbę dla małego psa, smycz, wodę, składaną miskę, karmę w mikro kawałkach i kocyk. Lista jest w sekcji Pies w podróży."]},
-      {t:"ok. 10:30", k:"metro", ti:"Pociąg Poznań Główny → Gdańsk Główny", tag:"OBOWIĄZKOWY",
-       b:["Najszybsze połączenie jedzie dziś ok. 2 h 45 min. Godzina 10:30 jest orientacyjna.",
-          "UWAGA: Od 13 grudnia 2026 obowiązuje nowy rozkład PKP Intercity. Kup bilety, gdy ruszy sprzedaż.",
-          "ADNOTACJA: Hiro w transporterze jedzie za darmo i bez kagańca. Bez transportera bilet na psa kosztuje 11,90 zł, u konduktora 20 zł więcej, a regulamin wymaga smyczy i kagańca przy sobie.",
-          "WENTYL: Jeśli złapiecie wcześniejszy pociąg, każda godzina daje więcej światła dziennego nad morzem."]},
-      {t:"ok. 13:15", k:"metro", ti:"Przyjazd, Gdańsk Główny", p:"dworzec",
-       b:["Najpierw kwadrans dla Hiro po podróży. Potem 10 minut pieszo na Długą albo prosto na SKM, jeśli wybieracie morze."]},
-      {t:"13:20-14:15", k:"food", ti:"Jedzenie na start i decyzja o popołudniu", p:"ferber", sp:["pikawa","drukarnia"], alt:1,
-       b:["ADNOTACJA: Przy jedzeniu ustalcie jedno: morze za dnia czy ciepłe miejsce. Słońce zachodzi o 15:22, więc na morze macie ok. godziny i kwadransa.",
-          "KOLEJNOŚĆ: Jeśli wybieracie Sopot, jedzcie dopiero tam, na Monte Cassino. Zyskacie pół godziny światła.",
-          "UWAGA: Sobota przed świętami. Zarezerwujcie stolik na ok. 13:30 i zapytajcie, czy wpuszczają psa."]},
-      {t:"14:00-15:25", k:"walk", ti:"Wariant A: morze za dnia, Sopot albo Brzeźno", p:"sopot_molo", sp:["sopot_skm","monte_cassino","pinokio","brzezno_molo","park_brzezno"], alt:1, pay:{s:"free",l:"molo poza sezonem"},
-       b:["Wybierzcie jedno miejsce. Sopot: SKM z Gdańska Głównego ok. 20 min, ze stacji do mola 10 min pieszo. Brzeźno: tramwaj do pętli Brzeźno Dom Zdrojowy.",
-          "ZWERYFIKOWANE: Psy mogą być na plaży w Sopocie poza latem, ale nie mogą wchodzić do wody.",
+      {t:"07:45-08:25", k:"info", ti:"Zbiórka w Poznaniu i wyjście na dworzec",
+       b:["UWAGA: Przy przyjeździe do Gdańska o 11:30 pociąg z Poznania odjeżdża ok. 8:45. Wcześniej ustalona godzina 10:00 dla Marcina już nie pasuje. Marcin musi być u ciebie ok. 7:45 albo przyjechać w piątek wieczorem.",
+          "ADNOTACJA: Weźcie powerbank, ciepłe rękawiczki i bilety offline w telefonie."]},
+      {t:"ok. 08:45", k:"metro", ti:"Pociąg Poznań Główny → Gdańsk Główny", tag:"OBOWIĄZKOWY",
+       b:["Godzina odjazdu wyliczona z przyjazdu 11:30. Dokładną godzinę, peron i wagon sprawdź na bilecie.",
+          "ADNOTACJA: W pociągu wybierzcie dwa, trzy segmenty z listy niżej. Na miejscu zostanie tylko kolejność."]},
+      {t:"11:30", k:"metro", ti:"Przyjazd, Gdańsk Główny", p:"dworzec",
+       b:["Z dworca 10 minut pieszo na Długą, 10 minut pod górę na Górę Gradową albo prosto na SKM do Sopotu.",
+          "ADNOTACJA: Do zachodu słońca macie prawie 4 godziny. Segmenty dzienne są niżej, wieczorne po zachodzie."]},
+
+      {t:"11:45-12:45", k:"food", ti:"Jedzenie na start · zaraz po przyjeździe", p:"mandu", sp:["ferber","pikawa","drukarnia","boguslawskiego"], alt:1,
+       b:["ADNOTACJA: Najlepiej od razu, bo potem do zachodu słońca liczy się każda godzina. Przy jedzeniu wybierzcie segment na popołudnie.",
+          "KOLEJNOŚĆ: Przy morzu możecie zjeść dopiero w Sopocie, na Monte Cassino. Zyskacie pół godziny światła.",
+          "ADNOTACJA: Jarmark działa od 12:00, a w porze obiadu jest tam najspokojniej. Ciepłe jedzenie ze stoisk to szybka alternatywa dla restauracji.",
+          "UWAGA: Sobota przed świętami. Przy restauracji na Długiej zarezerwujcie stolik na ok. 12:00."]},
+
+      {t:"12:00-13:00", k:"walk", ti:"Góra Gradowa w pełnym świetle · najlepiej w południe albo o zachodzie", p:"gradowa", alt:1, pay:{s:"free",l:"punkt widokowy"},
+       b:["ADNOTACJA: Najbliższy punkt widokowy od dworca, 10 minut pieszo. W południe widać detale całego Głównego Miasta. O zachodzie, ok. 15:00–15:30, panorama stoi w ostatnim świetle i to lepsza pora, jeśli nie jedziecie nad morze.",
+          "ZWERYFIKOWANE: Hevelianum w soboty 10:00–18:00. Wzgórze i widok są bez biletu.",
+          "WENTYL: Wystawy Hevelianum w fortowych kazamatach to dobre ciepłe miejsce na godzinę, bilet ok. 30 zł wg serwisu muzealnego."]},
+
+      {t:"13:00-15:20", k:"walk", ti:"Morze: Sopot albo Brzeźno · najlepiej 14:20–15:20", p:"sopot_molo", sp:["sopot_skm","monte_cassino","pinokio","brzezno_molo","park_brzezno"], alt:1, pay:{s:"free",l:"molo poza sezonem"},
+       b:["ADNOTACJA: Ten segment ma sens tylko za dnia. Najładniej jest w ostatniej godzinie przed zachodem o 15:22, gdy niskie słońce kładzie światło na zatoce. Po zmroku z mola widać tylko ciemność.",
+          "Wybierzcie jedno miejsce. Sopot: SKM z Gdańska Głównego ok. 20 min, ze stacji do mola 10 min pieszo. Brzeźno: tramwaj do pętli Brzeźno Dom Zdrojowy.",
+          "WENTYL: Przy dobrej pogodzie z Brzeźna można iść plażą do Jelitkowa, 4 km, ok. 50 minut, i wrócić tramwajem.",
           "UWAGA: Przy silnym wietrze oba mola bywają zamykane. Sprawdźcie prognozę rano.",
-          "WENTYL: Przy zimnie i wietrze odpuśćcie morze w całości i weźcie wariant B."]},
-      {t:"14:15-17:00", k:"see", ti:"Wariant B: ciepłe miejsce pod dachem", p:"ecs", sp:["zuraw","bursztyn","ratusz","artus","bazylika","narodowe","m2ws"], alt:1, pay:{s:"due",l:"0–37 zł/os, zależnie od miejsca"},
-       b:["Pierwszy wybór to ECS: ogród zimowy i taras są bezpłatne, budynek czynny do 19:00. Wystawa stała do 18:00.",
-          "ADNOTACJA: Muzeum Gdańska, czyli Ratusz, Dwór Artusa i Muzeum Bursztynu, wpuszcza zwierzęta w zamkniętym transporterze. Z Hiro w torbie wejdziecie razem.",
-          "UWAGA: Muzeum II Wojny Światowej nie wpuszcza zwierząt wcale, także w transporterze. Tam zwiedzacie na zmianę.",
-          "ADNOTACJA: Muzeum II Wojny Światowej wymaga ok. 3 godzin. Przy jednym dniu zjada całe popołudnie.",
-          "WENTYL: Żuraw zwiedzicie w 30–40 minut, a Bazylikę od środka w kwadrans."]},
+          "WENTYL: Przy zimnie i wietrze odpuśćcie morze i weźcie muzea."]},
+
+      {t:"13:00-17:00", k:"see", ti:"Muzea i ciepłe miejsca · przy złej pogodzie albo zamiast morza", p:"m2ws", sp:["ecs","bursztyn","ratusz","artus","zuraw","bazylika","narodowe","gradowa"], alt:1, pay:{s:"due",l:"0–37 zł/os, zależnie od miejsca"},
+       b:["ADNOTACJA: Muzea zamykają się zwykle ok. 17:00–18:00, więc ten segment trzeba zmieścić przed zmrokiem i jarmarkiem.",
+          "Największe przeżycie to Muzeum II Wojny Światowej. Ok. 3 godzin, wejdźcie do ok. 14:30. Czynne do 18:00, ostatnie wejście 17:00, bilet 29 zł.",
+          "Krótsza wersja: ECS, ok. 1,5 godziny. Ogród zimowy bezpłatny, budynek do 19:00, wystawa stała do 18:00. Taras na dachu działa do 20:00, a widok na stocznię najładniej wygląda o zmierzchu.",
+          "Na Głównym Mieście: Muzeum Bursztynu ok. 2 godzin, Ratusz z Czerwoną Salą i Dwór Artusa po ok. 1 godzinie. Żuraw 30–40 minut, Bazylika od środka kwadrans.",
+          "WENTYL: Przy dwóch krótkich muzeach zamiast jednego długiego zdążycie jeszcze na zachód słońca na Górze Gradowej."]},
+
       {t:"15:22", k:"info", ti:"Zachód słońca",
-       b:["Od tej chwili najlepiej wyglądają podświetlone ulice i Motława. Jeśli jesteście nad morzem, wracajcie do Gdańska."]},
-      {t:"16:00-17:30", k:"walk", ti:"Trakt Królewski i Motława po zmroku", p:"brama_wyzynna", sp:["zlota_brama","dluga","ratusz","neptun","artus","zielona_brama","spichrze","pobrzeze","zuraw","mariacka","bazylika"], pay:{s:"free",l:"z zewnątrz"},
-       b:["Pętla ok. 2–3 km. Wszystko bezpłatne z zewnątrz i dobrze oświetlone. Gdy Hiro się zmęczy, niesiecie go w torbie.",
-          "KOLEJNOŚĆ: Od Bramy Wyżynnej przez Długą do Zielonej Bramy, most na Wyspę Spichrzów po widok, potem Długie Pobrzeże i Mariacką z powrotem pod Bazylikę.",
-          "WENTYL: Przy zmęczonym Hiro skróćcie do Długiej i Długiego Targu, ok. 1 km."]},
-      {t:"17:00-19:30", k:"see", ti:"Jarmark Bożonarodzeniowy", p:"targ_weglowy", sp:["boguslawskiego","plac_polaka","ogarna"], pay:"free",
-       b:["ZWERYFIKOWANE: W sobotę 19 grudnia jarmark działa 12:00–21:00, wstęp wolny.",
-          "UWAGA: Ostatni weekend przed świętami i tłum po 15:00. W ścisku weźcie Hiro na ręce albo do torby. Na bruku leżą resztki jedzenia, a on zjada wszystko z ziemi.",
-          "KOLEJNOŚĆ: Z Hiro zacznijcie od Ogarnej i Garbar, a Targ Węglowy przejdźcie na końcu, w drodze na dworzec."]},
-      {t:"18:00-19:15", k:"food", ti:"Kolacja i jedzenie na drogę", p:"kamienica", sp:["boguslawskiego","ferber"], alt:1,
-       b:["Ciepła kolacja w kawiarni albo jedzenie z jarmarku. Kupcie coś na pociąg, jedziecie ponad 2,5 godziny.",
-          "UWAGA: Żadnych jarmarkowych przysmaków dla Hiro przy wrażliwym żołądku."]},
-      {t:"19:30-19:45", k:"walk", ti:"Na dworzec", p:"dworzec", tag:"DO ZASTĄPIENIA SPACEREM",
+       b:["Jeśli jesteście nad morzem, wracajcie do Gdańska. SKM z Sopotu jedzie ok. 20 minut.",
+          "ADNOTACJA: Przez ok. 40 minut po zachodzie niebo jest jeszcze granatowe, a iluminacje już świecą. To najlepsza pora na zdjęcia Motławy."]},
+
+      {t:"15:30-17:15", k:"walk", ti:"Trakt Królewski i Motława · niebieska godzina ok. 15:30–16:05", p:"brama_wyzynna", sp:["zlota_brama","dluga","ratusz","neptun","artus","zielona_brama","spichrze","pobrzeze","zuraw","mariacka","bazylika"], pay:{s:"free",l:"z zewnątrz"},
+       b:["ADNOTACJA: Najlepiej zaraz po zachodzie. Fasady są podświetlone, a granatowe niebo daje lepsze zdjęcia niż czarna noc.",
+          "Pętla ok. 2–3 km. Wszystko bezpłatne z zewnątrz.",
+          "KOLEJNOŚĆ: Z Wyspy Spichrzów zacznijcie, póki niebo jest jeszcze jasne, bo stamtąd widać całą panoramę Długiego Pobrzeża. Potem Zielona Brama, Długi Targ, Długa do Bramy Wyżynnej, a Mariacką na koniec.",
+          "UWAGA: Godzin wieży Mariackiej w grudniu nie potwierdziłem. Starsze przewodniki podają, że jest czynna do 30 listopada."]},
+
+      {t:"16:15-18:30", k:"see", ti:"Koło widokowe AmberSky · po zmroku, przy światłach", p:"ambersky", pay:{s:"due",l:"ok. 42 zł/os wg serwisów"},
+       b:["ADNOTACJA: Najlepiej po zmroku. Z 53 metrów widać podświetlone Długie Pobrzeże, Bazylikę i Motławę. Przejazd trwa ok. 15 minut.",
+          "KOLEJNOŚĆ: Koło stoi na Ołowiance, po drugiej stronie Motławy od Żurawia. Pasuje na koniec pętli po Trakcie Królewskim.",
+          "ZWERYFIKOWANE: Nowe koło działa od maja 2026.",
+          "UWAGA: Godzin w grudniu i ceny nie potwierdziłem na stronie koła. Serwisy podają otwarcie do późnego wieczoru."]},
+
+      {t:"17:15-18:45", k:"see", ti:"Jarmark Bożonarodzeniowy · po zmroku przy światłach", p:"targ_weglowy", sp:["ogarna","plac_polaka","boguslawskiego","teatr_wybrzeze"], pay:"free",
+       b:["ADNOTACJA: Najlepiej po zmroku, bo wtedy świecą dekoracje i iluminacje stoisk. Najspokojniej jest po otwarciu, 12:00–13:30.",
+          "ZWERYFIKOWANE: W sobotę 19 grudnia jarmark działa 12:00–21:00, wstęp wolny.",
+          "ADNOTACJA: Widok na jarmark z góry daje Brama Adwentowa w zakątku św. Mikołaja, wg trojmiasto.pl. Teatr Wybrzeże prowadzi zwiedzanie z wyjściem na taras nad Targiem Węglowym, ale terminu na 19 grudnia nie znalazłem.",
+          "UWAGA: Ostatni weekend przed świętami i tłum po 15:00.",
+          "KOLEJNOŚĆ: Zacznijcie od Ogarnej i Garbar, a Targ Węglowy przejdźcie na końcu, bo leży w drodze na dworzec."]},
+
+      {t:"17:45-18:40", k:"food", ti:"Kolacja i jedzenie na drogę · przed wyjściem na dworzec", p:"kamienica", sp:["boguslawskiego","ferber","mandu"], alt:1,
+       b:["Ciepła kolacja w kawiarni albo jedzenie z jarmarku. Kupcie coś na pociąg, jedziecie prawie 3 godziny.",
+          "WENTYL: Pierogarnia przy Elżbietańskiej leży kilka minut od dworca. Dobra na ostatni posiłek, gdy czasu jest mało."]},
+
+      {t:"18:50-19:05", k:"walk", ti:"Na dworzec", p:"dworzec", tag:"DO ZASTĄPIENIA SPACEREM",
        b:["Z Targu Węglowego ok. 10 minut pieszo. Tramwaj nie ma tu sensu.",
-          "UWAGA: Wyjdźcie z jarmarku najpóźniej o 19:35, nawet jeśli coś jeszcze trwa."]},
-      {t:"ok. 20:00", k:"metro", ti:"Pociąg Gdańsk Główny → Poznań Główny", p:"dworzec", tag:"OBOWIĄZKOWY",
-       b:["Godzina orientacyjna. Liczy się przyjazd do Poznania przed 23:00.",
-          "ADNOTACJA: Hiro w transporterze jedzie bez biletu. Bez transportera kupcie bilet na psa razem z biletem na przejazd."]},
-      {t:"ok. 22:45", k:"info", ti:"Przyjazd do Poznania",
-       b:["Krótki spacer z Hiro przed snem. W niedzielę spa w Poznaniu, Hiro zostaje w domu."]}
+          "UWAGA: Wyjdźcie z jarmarku najpóźniej o 18:55, nawet jeśli coś jeszcze trwa. Na peronie bądźcie o 19:10."]},
+      {t:"19:22", k:"metro", ti:"Pociąg Gdańsk Główny → Poznań Główny", p:"dworzec", tag:"OBOWIĄZKOWY",
+       b:["Peron i wagon sprawdź na bilecie."]},
+      {t:"ok. 22:10", k:"info", ti:"Przyjazd do Poznania",
+       b:["Godzina wyliczona z typowego czasu przejazdu, dokładna jest na bilecie.",
+          "W niedzielę spa w Poznaniu."]}
     ]
   }
 
 ];
 
 const SECTIONS = [
-    {t:"Trasy w Google Maps", h:"<p>Każdy link otwiera trasę w aplikacji Google Maps na telefonie, z nawigacją i aktualnymi rozkładami. Pojedyncze miejsca otwiera przycisk Nawiguj.</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3557,18.6440&destination=54.4467,18.5712&travelmode=transit\" target=\"_blank\" rel=\"noopener\"><b>Dworzec → molo w Sopocie</b></a><br>komunikacja, SKM</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3557,18.6440&destination=54.4106,18.6294&travelmode=transit\" target=\"_blank\" rel=\"noopener\"><b>Dworzec → molo w Brzeźnie</b></a><br>komunikacja, tramwaj</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3557,18.6440&destination=54.3612,18.6489&travelmode=walking\" target=\"_blank\" rel=\"noopener\"><b>Dworzec → ECS</b></a><br>pieszo</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3557,18.6440&destination=54.3526,18.6512&travelmode=walking\" target=\"_blank\" rel=\"noopener\"><b>Dworzec → Muzeum Bursztynu</b></a><br>pieszo</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3500,18.6483&destination=54.3499,18.6531&travelmode=walking&waypoints=54.3485,18.6537%7C54.3480,18.6561%7C54.3509,18.6574\" target=\"_blank\" rel=\"noopener\"><b>Trakt Królewski i Motława</b></a><br>pieszo, Brama Wyżynna → Neptun → Zielona Brama → Żuraw → Bazylika</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3480,18.6520&destination=54.3510,18.6495&travelmode=walking&waypoints=54.3476,18.6508%7C54.3490,18.6487\" target=\"_blank\" rel=\"noopener\"><b>Jarmark</b></a><br>pieszo, Ogarna → plac Polaka → Bogusławskiego → Targ Węglowy</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3510,18.6495&destination=54.3557,18.6440&travelmode=walking\" target=\"_blank\" rel=\"noopener\"><b>Targ Węglowy → dworzec</b></a><br>pieszo, ok. 10 min</p>"},
-  {t:"Bilety i rezerwacje", h:"<p><b>Do kupienia:</b> pociąg Poznań–Gdańsk ok. 10:30 i Gdańsk–Poznań ok. 20:00, gdy ruszy sprzedaż na nowy rozkład. Hiro w transporterze jedzie za darmo. Bez transportera bilet na psa 11,90 zł do każdego przejazdu.</p><p><b>Do zarezerwowania:</b> stolik na ok. 13:30, z pytaniem o psa.</p><p><b>Bilety do muzeów:</b> kupujecie na miejscu. Muzeum II Wojny Światowej sprzedaje online tylko część puli na daną godzinę.</p><p><b>Bezpłatne:</b> jarmark, Trakt Królewski z zewnątrz, molo w Sopocie poza sezonem, ogród zimowy i taras ECS.</p>"},
-  {t:"Pies w podróży", h:"<p><b>Najprościej: transporter albo torba.</b> Mały pies w transporterze jedzie w PKP Intercity za darmo i bez kagańca, wchodzi też do oddziałów Muzeum Gdańska.</p><p><b>PKP Intercity bez transportera:</b> bilet na psa 11,90 zł, u konduktora 20 zł więcej. Regulamin wymaga smyczy i kagańca przy sobie. Pies nie może leżeć na siedzeniach.</p><p><b>SKM do Sopotu:</b> psy jeżdżą za darmo od marca 2024. Bez transportera przepisy wymagają smyczy i kagańca, w transporterze Hiro jedzie bez nich.</p><p><b>Muzea:</b> Muzeum Gdańska (Ratusz, Dwór Artusa, Muzeum Bursztynu) wpuszcza zwierzęta w zamkniętym transporterze. Muzeum II Wojny Światowej nie wpuszcza ich wcale. Na wieżę Mariacką zwierząt wprowadzać nie wolno. W ECS zasad nie znalazłem, telefon 58 772 40 00.</p><p><b>Plaża w Sopocie:</b> poza latem psy mogą wejść, ale nie do wody.</p><p><b>Jedzenie Hiro:</b> własna karma w mikro kawałkach, woda, składana miska. Nic z jarmarku.</p><p><b>Spacery:</b> krótko, 10–15 minut, z przerwami w lokalu. Kocyk na uspokojenie w pociągu i w tłumie.</p>"},
-  {t:"Transport i budżet", h:"<p><b>Pociągi:</b> Poznań–Gdańsk ok. 2 h 45 min. Bilet w 2. klasie od ok. 82 zł w obecnym rozkładzie, nowe ceny po 13 grudnia.</p><p><b>SKM:</b> Gdańsk Główny–Sopot ok. 20 minut, ok. 8 zł, kursy co 10–15 minut między 5:00 a 20:00. Bilety w automatach na peronie albo w Jakdojade.</p><p><b>Tramwaj do Brzeźna:</b> do pętli Brzeźno Dom Zdrojowy, linię sprawdźcie w Jakdojade.</p><p><b>Pieszo:</b> dworzec–Brama Wyżynna 10 minut, pętla po Głównym Mieście 2–3 km.</p><p><b>Szacunek na osobę:</b> pociągi ok. 165 zł, SKM ok. 16 zł, jedzenie 100–150 zł, muzeum 0–37 zł, bilety psa 0–12 zł na osobę. Razem ok. 290–380 zł.</p>"},
-  {t:"Co sprawdzić dzień przed", h:"<p>Godziny pociągów w nowym rozkładzie i peron odjazdu.</p><p>Prognozę wiatru nad zatoką. Przy silnym wietrze mola są zamykane, a wariant A traci sens.</p><p>Potwierdzenie stolika na 13:30.</p><p>Bilety offline w telefonie i powerbank, bo na mrozie bateria pada szybciej.</p><p>Rzeczy Hiro: transporter lub torba, smycz, woda, miska, karma, kocyk.</p>"},
-  {t:"Co wypadło z planu i dlaczego", h:"<p><b>Nocleg w hotelu ze spa w Gdańsku.</b> Zastąpiony powrotem tego samego dnia i spa w Poznaniu, bo z psem w gdańskich hotelach spa trzeba by korzystać na zmianę.</p><p><b>Spacer plażą z Brzeźna do Jelitkowa.</b> 4 km w jedną stronę, za dużo dla Hiro.</p><p><b>Koncerty z biletami</b> (Candlelight, I Like Chopin o 20:30). Wymagają rezerwacji albo kolidują z pociągiem o 20:00.</p><p><b>Westerplatte i Oliwa.</b> Za daleko przy dwóch godzinach światła dziennego.</p><p><b>Pierogarnia Stary Młyn i Bar Mleczny Stągiewna.</b> Nie potwierdziłem adresów i godzin.</p>"},
-  {t:"Źródła", h:"<p>Zweryfikowane w listopadzie 2026: <a href=\"https://ecs.gda.pl/en/plan-your-visit/opening-hours/\">ECS, godziny</a>, <a href=\"https://muzeum1939.pl/en/node/43\">Muzeum II WŚ, godziny</a>, <a href=\"https://muzeum1939.pl/en/tickets/44.html\">Muzeum II WŚ, bilety</a>, <a href=\"https://muzeum1939.pl/en/node/50\">Muzeum II WŚ, regulamin</a>, <a href=\"https://muzeumgdansk.pl/zaplanuj-wizyte/regulamin-zwiedzania/\">Muzeum Gdańska, regulamin</a>, <a href=\"https://mariacki.com/wp-content/uploads/regulamin-wiezy-2026-pl.pdf\">Wieża Mariacka, regulamin 2026</a>, <a href=\"https://nmm.pl/en/godziny-otwarcia/\">NMM, Żuraw</a>, <a href=\"https://www.intercity.pl/pl/site/dla-pasazera/oferty/krajowe/przewoz-psa.html\">PKP Intercity, przewóz psa</a>, <a href=\"https://www.rmf24.pl/regiony/trojmiasto/news-w-trojmiescie-psy-beda-mogly-jezdzic-koleja-tym-razem-za-dar,nId,7357635\">psy w SKM za darmo</a>, <a href=\"https://www.se.pl/trojmiasto/gdansk-przygotowuje-sie-do-jarmarku-w-tym-roku-szykuja-sie-zmiany-w-lokalizacjach-aa-pFEt-b6cf-152r.html\">jarmark 2026</a>, <a href=\"https://ondatravel.pl/turystyka/city-break-z-gdanska/jarmarki-swiateczne-2026-z-gdanska/\">godziny jarmarku</a>, <a href=\"https://halloween.friko.net/slonce/19-12\">zachód słońca</a>.</p><p>Z przewodników, pewność średnia: <a href=\"https://zywygdansk.pl/wszystkie-muzea-w-gdansku-mapa-ceny-i-godziny-otwarcia-2026/\">ceny muzeów</a>, <a href=\"https://glosgdanska.pl/info/muzeum-gdanska-bilety-godziny-oddzialy-i-zwiedzanie\">Muzeum Gdańska</a>, <a href=\"https://tablejourney.com/poland/gdansk/brunch/sunday/\">lokale na Głównym Mieście</a>, <a href=\"https://www.national-geographic.pl/traveler/kierunki/molo-w-sopocie-znowu-platne-koniec-z-wejsciami-za-darmo/\">molo w Sopocie</a>.</p>"}
+    {t:"Trasy w Google Maps", h:"<p>Każdy link otwiera trasę w aplikacji Google Maps z nawigacją i rozkładami. Pojedyncze miejsca otwiera przycisk Nawiguj.</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3557,18.6440&destination=54.4467,18.5712&travelmode=transit\" target=\"_blank\" rel=\"noopener\"><b>Dworzec → molo w Sopocie</b></a><br>komunikacja, SKM</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3557,18.6440&destination=54.4106,18.6294&travelmode=transit\" target=\"_blank\" rel=\"noopener\"><b>Dworzec → molo w Brzeźnie</b></a><br>komunikacja, tramwaj</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3557,18.6440&destination=54.3537,18.6405&travelmode=walking\" target=\"_blank\" rel=\"noopener\"><b>Dworzec → Góra Gradowa</b></a><br>pieszo, ok. 10 min</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3557,18.6440&destination=54.3562,18.6603&travelmode=walking\" target=\"_blank\" rel=\"noopener\"><b>Dworzec → Muzeum II Wojny Światowej</b></a><br>pieszo, ok. 15 min</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3557,18.6440&destination=54.3612,18.6489&travelmode=walking\" target=\"_blank\" rel=\"noopener\"><b>Dworzec → ECS</b></a><br>pieszo</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3557,18.6440&destination=54.3526,18.6512&travelmode=walking\" target=\"_blank\" rel=\"noopener\"><b>Dworzec → Muzeum Bursztynu</b></a><br>pieszo</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3509,18.6574&destination=54.3528,18.6592&travelmode=walking\" target=\"_blank\" rel=\"noopener\"><b>Żuraw → koło AmberSky</b></a><br>pieszo, przez kładkę na Ołowiankę</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3500,18.6483&destination=54.3499,18.6531&travelmode=walking&waypoints=54.3485,18.6537%7C54.3480,18.6561%7C54.3509,18.6574\" target=\"_blank\" rel=\"noopener\"><b>Trakt Królewski i Motława</b></a><br>pieszo, Brama Wyżynna → Neptun → Zielona Brama → Żuraw → Bazylika</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3480,18.6520&destination=54.3510,18.6495&travelmode=walking&waypoints=54.3476,18.6508%7C54.3490,18.6487\" target=\"_blank\" rel=\"noopener\"><b>Jarmark</b></a><br>pieszo, Ogarna → plac Polaka → Bogusławskiego → Targ Węglowy</p><p><a href=\"https://www.google.com/maps/dir/?api=1&origin=54.3510,18.6495&destination=54.3557,18.6440&travelmode=walking\" target=\"_blank\" rel=\"noopener\"><b>Targ Węglowy → dworzec</b></a><br>pieszo, ok. 10 min</p>"},
+  {t:"Bilety i rezerwacje", h:"<p><b>Pociągi:</b> przyjazd do Gdańska Głównego 11:30, odjazd do Poznania 19:22. Godzinę odjazdu z Poznania, perony i wagony sprawdź na biletach.</p><p><b>Do zarezerwowania:</b> stolik na ok. 12:00, jeśli jecie na Długiej.</p><p><b>Bilety do muzeów:</b> kupujecie na miejscu. Muzeum II Wojny Światowej sprzedaje online tylko część puli na daną godzinę.</p><p><b>Płatne na miejscu:</b> koło AmberSky ok. 42 zł wg serwisów, Hevelianum ok. 30 zł, zwiedzanie Teatru Wybrzeże od ok. 30 zł, jeśli będzie termin.</p><p><b>Bezpłatne:</b> jarmark, Trakt Królewski z zewnątrz, Góra Gradowa, molo w Sopocie poza sezonem, ogród zimowy i taras ECS.</p>"},
+  {t:"Transport i budżet", h:"<p><b>Pociągi:</b> Poznań–Gdańsk ok. 2 h 45 min. Bilet w 2. klasie od ok. 82 zł w obecnym rozkładzie, nowe ceny po 13 grudnia.</p><p><b>SKM:</b> Gdańsk Główny–Sopot ok. 20 minut, ok. 8 zł, kursy co 10–15 minut między 5:00 a 20:00. Bilety w automatach na peronie albo w Jakdojade.</p><p><b>Tramwaj do Brzeźna:</b> do pętli Brzeźno Dom Zdrojowy, linię sprawdźcie w Jakdojade.</p><p><b>Pieszo:</b> dworzec–Brama Wyżynna 10 minut, dworzec–Góra Gradowa 10 minut, pętla po Głównym Mieście 2–3 km.</p><p><b>Szacunek na osobę:</b> pociągi ok. 165 zł, SKM ok. 16 zł, jedzenie 100–150 zł, muzeum 0–37 zł, koło widokowe ok. 42 zł. Razem ok. 300–420 zł.</p>"},
+  {t:"Co sprawdzić dzień przed", h:"<p>Perony odjazdu w Poznaniu i o 19:22 w Gdańsku. Czy Marcin dojedzie na ok. 7:45.</p><p>Prognozę wiatru nad zatoką. Przy silnym wietrze mola są zamykane, a segment z morzem traci sens.</p><p>Potwierdzenie stolika na ok. 12:00.</p><p>Bilety offline w telefonie i powerbank, bo na mrozie bateria pada szybciej.</p><p>Czy Teatr Wybrzeże ma zwiedzanie z tarasem 19 grudnia: bilety.teatrwybrzeze.pl.</p><p>Godziny koła AmberSky w grudniu i czy wieża Mariacka jest czynna zimą.</p>"},
+  {t:"Co wypadło z planu i dlaczego", h:"<p><b>Nocleg w hotelu ze spa w Gdańsku.</b> Zastąpiony powrotem tego samego dnia i spa w Poznaniu.</p><p><b>Koncerty z biletami</b> (Candlelight, I Like Chopin o 20:30). Wymagają rezerwacji albo kolidują z pociągiem o 19:22.</p><p><b>Westerplatte.</b> Autobus 106 lub 138 jedzie ok. 30 minut w jedną stronę, teren zwiedza się 2–3 godziny i tylko za dnia, a od lutego 2026 trwa tam budowa muzeum. Zjadłoby całe światło dzienne zamiast morza.</p><p><b>Koncerty organowe w Oliwie.</b> Festiwal organowy gra latem. Na grudniową sobotę programu nie znalazłem.</p><p><b>Pierogarnia Stary Młyn i Bar Mleczny Stągiewna.</b> Nie potwierdziłem adresów i godzin.</p>"},
+  {t:"Źródła", h:"<p>Zweryfikowane w listopadzie 2026: <a href=\"https://ecs.gda.pl/en/plan-your-visit/opening-hours/\">ECS, godziny</a>, <a href=\"https://muzeum1939.pl/en/node/43\">Muzeum II WŚ, godziny</a>, <a href=\"https://muzeum1939.pl/en/tickets/44.html\">Muzeum II WŚ, bilety</a>, <a href=\"https://muzeum1939.pl/en/node/50\">Muzeum II WŚ, regulamin</a>, <a href=\"https://muzeumgdansk.pl/zaplanuj-wizyte/regulamin-zwiedzania/\">Muzeum Gdańska, regulamin</a>, <a href=\"https://nmm.pl/en/godziny-otwarcia/\">NMM, Żuraw</a>, <a href=\"https://www.se.pl/trojmiasto/gdansk-przygotowuje-sie-do-jarmarku-w-tym-roku-szykuja-sie-zmiany-w-lokalizacjach-aa-pFEt-b6cf-152r.html\">jarmark 2026</a>, <a href=\"https://ondatravel.pl/turystyka/city-break-z-gdanska/jarmarki-swiateczne-2026-z-gdanska/\">godziny jarmarku</a>, <a href=\"https://halloween.friko.net/slonce/19-12\">zachód słońca</a>. W grudniu 2026: <a href=\"https://hevelianum.pl/informacje-o-dostepnosci-w-hevelianum/\">Hevelianum, godziny</a>, <a href=\"https://www.gdansk.pl/wiadomosci/Kolo-AmberSky-juz-sie-kreci,a,310783\">nowe koło AmberSky</a>, <a href=\"https://www.teatrwybrzeze.pl/repertuar\">Teatr Wybrzeże, repertuar</a>, <a href=\"https://is.gdansk.pl/atrakcje/westerplatte-zwiedzanie/\">Westerplatte w 2026</a>.</p><p>Z przewodników, pewność średnia: <a href=\"https://zywygdansk.pl/wszystkie-muzea-w-gdansku-mapa-ceny-i-godziny-otwarcia-2026/\">ceny muzeów</a>, <a href=\"https://glosgdanska.pl/info/muzeum-gdanska-bilety-godziny-oddzialy-i-zwiedzanie\">Muzeum Gdańska</a>, <a href=\"https://tablejourney.com/poland/gdansk/brunch/sunday/\">lokale na Głównym Mieście</a>, <a href=\"https://www.national-geographic.pl/traveler/kierunki/molo-w-sopocie-znowu-platne-koniec-z-wejsciami-za-darmo/\">molo w Sopocie</a>, <a href=\"https://muzea.waw.pl/gdansk/en/museums/hevelianum-gdansk/\">Hevelianum, ceny</a>, <a href=\"https://mparklodz.pl/ambersky-gdansk-czy-warto-ceny-godziny-widoki\">AmberSky, ceny</a>, <a href=\"https://www.trojmiasto.pl/rozrywka/Punkty-widokowe-Jarmarku-Bozonarodzeniowego-n211732.html\">punkty widokowe jarmarku</a>.</p>"}
 
 ];
 
@@ -592,7 +625,8 @@ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"
 /* Konfiguracja wyjazdu - jedyne miejsce, w którym trzeba zmienić wartości techniczne */
 const KEY="gdansk2026.v1";     // np. "lizbona2027.v1" - własny klucz na odhaczenia w przeglądarce
 const WALUTA="zł/os";        // np. "EUR/os", "zł/os"
-const SRODEK=[54.3510,18.6530];   // [lat, lon] głównego miasta, startowy widok mapy
+const SRODEK=[54.351,18.653];   // [lat, lon] głównego miasta, startowy widok mapy
+const ZWIJAJ_ODHACZONE=false; // true: odhaczony punkt się zwija, false: zostaje rozwinięty
 /* labelki: rodzaj punktu, etykieta przejazdu, adnotacje w rozwinięciach */
 const KIND={see:"Zwiedzanie",food:"Jedzenie",walk:"Spacer",metro:"Transport",info:"Logistyka"};
 const KCOL={see:"#5aa9e6",food:"#dfae55",walk:"#79c99a",metro:"#a48ee0",info:"#93a1ae"};
@@ -735,6 +769,8 @@ function dayPoints(dayId){
 function initMap(){
   if(typeof L==="undefined"){useSchematic=true;$("#toggleMap").textContent="Mapa";$("#maphint").textContent="Brak internetu: schemat rozmieszczenia punktów (proporcje zachowane, brak ulic).";return;}
   map=L.map("map",{scrollWheelZoom:false}).setView(SRODEK,14);
+  /* CARTO wymaga klucza API (od 2026), a serwer OSM blokuje pliki otwarte z dysku.
+     Esri World Dark Gray działa bez klucza i bez Referer; wycofanie zapowiedziane na grudzień 2029. */
   const ESRI="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
   const base=L.tileLayer(ESRI+"World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{
     maxZoom:19,maxNativeZoom:16,attribution:"Kafelki &copy; Esri, dane &copy; współtwórcy OpenStreetMap i inni"
@@ -747,7 +783,7 @@ function initMap(){
     if(badTiles>=6&&okTiles===0&&!useSchematic){
       useSchematic=true;$("#toggleMap").textContent="Mapa online";
       drawSchematic(dayPoints(currentDay||"all"),currentDay||"all");
-      $("#maphint").textContent="Kafelki mapy nie dotarły, pokazuję schemat. Trasy są w sekcji Trasy w Google Maps.";
+      $("#maphint").textContent="Kafelki mapy nie dotarły, pokazuję schemat.";
     }
   });
   layer=L.layerGroup().addTo(map);
@@ -922,6 +958,7 @@ function setDay(dayId){
   drawMap(dayId);
 }
 initMap();
+if(!ZWIJAJ_ODHACZONE){const lz=document.getElementById("legzwij");if(lz)lz.textContent="Odhaczenie punktu nie zwija go, więc opisy zostają pod ręką przez cały dzień.";}
 
 /* ============ ZDARZENIA ============ */
 document.addEventListener("click",e=>{
@@ -978,9 +1015,16 @@ document.addEventListener("change",e=>{
   const li=document.getElementById(id);
   if(ck.checked)state[id]=1;else delete state[id];
   li.classList.toggle("done",ck.checked);
-    const w=document.getElementById("s_"+id);
-  /* zwijanie odhaczonych wyłączone na życzenie użytkownika */
-  void w;
+  /* odhaczony punkt zwija swoje szczegóły i listę miejsc; odznaczenie przywraca je */
+  const w=document.getElementById("s_"+id);
+  if(!ZWIJAJ_ODHACZONE){save();prog();return;}
+  if(ck.checked){
+    li.classList.remove("open");state["cl:"+id]=1;
+    if(w){w.classList.add("closed");state["sub:"+id]=1;}
+  }else{
+    li.classList.add("open");delete state["cl:"+id];
+    if(w){w.classList.remove("closed");delete state["sub:"+id];}
+  }
   save();prog();
 });
 
